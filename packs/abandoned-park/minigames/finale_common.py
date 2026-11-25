@@ -355,6 +355,7 @@ BUILDERS={'broken-clock':run_clock,'emergency-exit':run_exit,'last-sale':run_sal
 
 def finish(mod,slug,here,workshop,report):
     out=Path(here).resolve().parent
+    park_style.dress(mod,slug)
     mod.add(obj('Playtest checklist').note('First prototype: test host/client boundaries, 4/6/8 players, readability, bots and repeated play.'))
     path=Path(mod.write(workshop))
     # These verified controller fields have no pmgen convenience wrapper.

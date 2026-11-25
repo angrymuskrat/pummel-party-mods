@@ -9,10 +9,10 @@
 - Связность: из стартовых спавнов пешком достижимо 98% проходимой площади (без прыжков и jump pad)
 - Самая большая пустая площадка: круг радиусом 3.8 м с центром (-25.1, -20.9) — 0.6 с бега от края до центра
 - Самый длинный прямой пробег без помех (игрок радиусом 0.4 м): 17 м вдоль X (z=-24.4), 15 м вдоль Z (x=-24.9) — 2.8 с бега
-- Плотность на 100 м² пола: препятствия 2.0, декор 1.2, точки интереса 0.5 (всего: 68 / 40 / 16); ограждение по краю: 12; объектов задника вне пола: 41
+- Плотность на 100 м² пола: препятствия 2.0, декор 1.2, точки интереса 0.5 (всего: 68 / 40 / 16); ограждение по краю: 12; объектов задника вне пола: 81
 - Спавн → 3 ближайшие цели на полу (спавнеры и предметы; если их нет — точки интереса), путь пешком: от 28.3 до 28.3 м, разброс ×1.00 — честно (порог ×1.5); по спавнам: (-36, -22) 28.3, (-16, -22) 28.3, (4, -22) 28.3, (24, -22) 28.3, (-36, 4) 28.3, (-16, 4) 28.3, (4, 4) 28.3, (24, 4) 28.3
-- Ориентиры (самые высокие): SignB 12.5 м в (-45, 30) вне пола; SignA 10.2 м в (-45, 30) вне пола; Mast 10.0 м в (-45, 30) вне пола; Rules 8.5 м в (-30, -2); Rules 8.5 м в (-10, -2); Rules 8.5 м в (10, -2)
-- Движется (1): WindSign — вращение 24°/с
+- Ориентиры (самые высокие): GateBall 26.7 м в (-10, 49) вне пола; GateBall 26.7 м в (10, 49) вне пола; GateCap 25.3 м в (-10, 49) вне пола; GateCap 25.3 м в (10, 49) вне пола; SignBoard 23.4 м в (0, 48) вне пола; GateTower 20.7 м в (-10, 49) вне пола
+- Движется (1): WheelRotor — вращение 5°/с
 - Сетка ботов: 280 узлов, 800 направленных связей, без связей 0
 - Пустые клетки 4×4 м (ни препятствия, ни декора, ни интереса): 28 из 257 (11%)
 
@@ -35,90 +35,102 @@ oooooooooooooooooooo
 
 ## Легенда номеров на plan.png
 ```
-  1 Backdrop/Hill_-1_0_-47  [decor] (-47.0, -2.0, -32.0) 11.6×11.7 м, h -2.0..6.0
-  2 Backdrop/Hill_-1_0_-47.0  [decor] (-47.0, -2.0, -32.0) 11.6×11.7 м, h -2.0..6.0
-  3 Backdrop/Hill_-1_1_-31.333333333333336  [decor] (-31.3, -2.0, -32.0) 11.6×11.7 м, h -2.0..6.0
-  4 Backdrop/Hill_-1_1_-47  [decor] (-47.0, -2.0, -21.3) 11.6×11.7 м, h -2.0..6.0
-  5 Backdrop/Hill_-1_2_-15.666666666666668  [decor] (-15.7, -2.0, -32.0) 11.6×11.7 м, h -2.0..6.0
-  6 Backdrop/Hill_-1_2_-47  [decor] (-47.0, -2.0, -10.7) 11.6×11.7 м, h -2.0..6.0
-  7 Backdrop/Hill_-1_3_-47  [decor] (-47.0, -2.0, 0.0) 11.6×11.7 м, h -2.0..6.0
-  8 Backdrop/Hill_-1_3_0.0  [decor] (0.0, -2.0, -32.0) 11.6×11.7 м, h -2.0..6.0
-  9 Backdrop/Hill_-1_4_-47  [decor] (-47.0, -2.0, 10.7) 11.6×11.7 м, h -2.0..6.0
- 10 Backdrop/Hill_-1_4_15.666666666666664  [decor] (15.7, -2.0, -32.0) 11.6×11.7 м, h -2.0..6.0
- 11 Backdrop/Hill_-1_5_-47  [decor] (-47.0, -2.0, 21.3) 11.6×11.7 м, h -2.0..6.0
- 12 Backdrop/Hill_-1_5_31.33333333333333  [decor] (31.3, -2.0, -32.0) 11.6×11.7 м, h -2.0..6.0
- 13 Backdrop/Hill_-1_6_-47  [decor] (-47.0, -2.0, 32.0) 11.6×11.7 м, h -2.0..6.0
- 14 Backdrop/Hill_-1_6_47.0  [decor] (47.0, -2.0, -32.0) 11.6×11.7 м, h -2.0..6.0
- 15 Backdrop/Hill_1_0_-47.0  [decor] (-47.0, -2.0, 32.0) 11.6×11.7 м, h -2.0..6.0
- 16 Backdrop/Hill_1_0_47  [decor] (47.0, -2.0, -32.0) 11.6×11.7 м, h -2.0..6.0
- 17 Backdrop/Hill_1_1_-31.333333333333336  [decor] (-31.3, -2.0, 32.0) 11.6×11.7 м, h -2.0..6.0
- 18 Backdrop/Hill_1_1_47  [decor] (47.0, -2.0, -21.3) 11.6×11.7 м, h -2.0..6.0
- 19 Backdrop/Hill_1_2_-15.666666666666668  [decor] (-15.7, -2.0, 32.0) 11.6×11.7 м, h -2.0..6.0
- 20 Backdrop/Hill_1_2_47  [decor] (47.0, -2.0, -10.7) 11.6×11.7 м, h -2.0..6.0
- 21 Backdrop/Hill_1_3_0.0  [decor] (0.0, -2.0, 32.0) 11.6×11.7 м, h -2.0..6.0
- 22 Backdrop/Hill_1_3_47  [decor] (47.0, -2.0, 0.0) 11.6×11.7 м, h -2.0..6.0
- 23 Backdrop/Hill_1_4_15.666666666666664  [decor] (15.7, -2.0, 32.0) 11.6×11.7 м, h -2.0..6.0
- 24 Backdrop/Hill_1_4_47  [decor] (47.0, -2.0, 10.7) 11.6×11.7 м, h -2.0..6.0
- 25 Backdrop/Hill_1_5_31.33333333333333  [decor] (31.3, -2.0, 32.0) 11.6×11.7 м, h -2.0..6.0
- 26 Backdrop/Hill_1_5_47  [decor] (47.0, -2.0, 21.3) 11.6×11.7 м, h -2.0..6.0
- 27 Backdrop/Hill_1_6_47  [decor] (47.0, -2.0, 32.0) 11.6×11.7 м, h -2.0..6.0
- 28 Backdrop/Hill_1_6_47.0  [decor] (47.0, -2.0, 32.0) 11.6×11.7 м, h -2.0..6.0
+  1 Backdrop/Hill_-1_0_-47  [decor] (-47.0, -1.0, -32.0) 19.5×19.7 м, h -1.0..1.0
+  2 Backdrop/Hill_-1_0_-47.0  [decor] (-47.0, -1.0, -32.0) 19.4×19.1 м, h -1.0..1.4
+  3 Backdrop/Hill_-1_1_-31.333333333333336  [decor] (-31.3, -1.0, -32.0) 19.2×19.3 м, h -1.0..1.3
+  4 Backdrop/Hill_-1_1_-47  [decor] (-47.0, -1.0, -21.3) 20.1×19.6 м, h -1.0..0.9
+  5 Backdrop/Hill_-1_2_-15.666666666666668  [decor] (-15.7, -1.0, -32.0) 20.1×19.6 м, h -1.0..1.6
+  6 Backdrop/Hill_-1_2_-47  [decor] (-47.0, -1.0, -10.7) 19.6×20.1 м, h -1.0..1.4
+  7 Backdrop/Hill_-1_3_-47  [decor] (-47.0, -1.0, 0.0) 20.1×19.6 м, h -1.0..1.0
+  8 Backdrop/Hill_-1_3_0.0  [decor] (0.0, -1.0, -32.0) 19.6×20.1 м, h -1.0..1.2
+  9 Backdrop/Hill_-1_4_-47  [decor] (-47.0, -1.0, 10.7) 19.8×19.5 м, h -1.0..1.1
+ 10 Backdrop/Hill_-1_4_15.666666666666664  [decor] (15.7, -1.0, -32.0) 19.3×19.5 м, h -1.0..1.4
+ 11 Backdrop/Hill_-1_5_-47  [decor] (-47.0, -1.0, 21.3) 19.6×19.0 м, h -1.0..1.6
+ 12 Backdrop/Hill_-1_5_31.33333333333333  [decor] (31.3, -1.0, -32.0) 20.1×19.6 м, h -1.0..1.4
+ 13 Backdrop/Hill_-1_6_-47  [decor] (-47.0, -1.0, 32.0) 19.8×19.5 м, h -1.0..1.6
+ 14 Backdrop/Hill_-1_6_47.0  [decor] (47.0, -1.0, -32.0) 19.6×20.1 м, h -1.0..1.7
+ 15 Backdrop/Hill_1_0_-47.0  [decor] (-47.0, -1.0, 32.0) 19.6×19.4 м, h -1.0..1.5
+ 16 Backdrop/Hill_1_0_47  [decor] (47.0, -1.0, -32.0) 19.6×19.4 м, h -1.0..1.7
+ 17 Backdrop/Hill_1_1_-31.333333333333336  [decor] (-31.3, -1.0, 32.0) 19.5×19.7 м, h -1.0..1.3
+ 18 Backdrop/Hill_1_1_47  [decor] (47.0, -1.0, -21.3) 20.1×19.6 м, h -1.0..1.4
+ 19 Backdrop/Hill_1_2_-15.666666666666668  [decor] (-15.7, -1.0, 32.0) 19.4×19.9 м, h -1.0..1.0
+ 20 Backdrop/Hill_1_2_47  [decor] (47.0, -1.0, -10.7) 20.1×19.6 м, h -1.0..1.5
+ 21 Backdrop/Hill_1_3_0.0  [decor] (0.0, -1.0, 32.0) 19.3×19.5 м, h -1.0..1.2
+ 22 Backdrop/Hill_1_3_47  [decor] (47.0, -1.0, 0.0) 19.4×19.6 м, h -1.0..1.3
+ 23 Backdrop/Hill_1_4_15.666666666666664  [decor] (15.7, -1.0, 32.0) 19.4×19.6 м, h -1.0..1.6
+ 24 Backdrop/Hill_1_4_47  [decor] (47.0, -1.0, 10.7) 19.5×19.8 м, h -1.0..1.7
+ 25 Backdrop/Hill_1_5_31.33333333333333  [decor] (31.3, -1.0, 32.0) 20.0×19.6 м, h -1.0..1.0
+ 26 Backdrop/Hill_1_5_47  [decor] (47.0, -1.0, 21.3) 19.3×19.2 м, h -1.0..1.5
+ 27 Backdrop/Hill_1_6_47  [decor] (47.0, -1.0, 32.0) 19.8×19.5 м, h -1.0..1.0
+ 28 Backdrop/Hill_1_6_47.0  [decor] (47.0, -1.0, 32.0) 19.5×19.3 м, h -1.0..1.5
    /EndWall* ×16  [wall] x -30..30, z -25..25
    /MazeWall* ×32  [wall] x -35..35, z -17..17
    /* ×280  [узлы сетки ботов — голубые точки на плане]
+ 29 ParkSkyline/Skyline_big_top/TentFlag  [decor] (-76.4, 19.1, 13.3) 0.5×2.6 м, h 18.4..19.8
+ 30 ParkSkyline/Skyline_big_top/TentPole  [decor] (-76.6, 17.5, 11.9) 0.5×0.5 м, h 15.2..19.8
+ 31 ParkSkyline/Skyline_big_top/TentRoof  [decor] (-76.6, 8.2, 11.9) 24.8×24.6 м, h 8.2..16.3
+ 32 ParkSkyline/Skyline_water_tower/Tank  [decor] (74.1, 16.1, 11.6) 8.6×8.6 м, h 13.2..18.9
+ 33 ParkSkyline/Skyline_water_tower/TankCap  [decor] (74.1, 18.3, 11.6) 7.3×7.2 м, h 18.3..20.6
+ 34 ParkSkyline/Skyline_wheel/WheelRotor  [decor, mover] (-31.7, 10.8, -73.8) 17.4×8.6 м, h 1.0..19.9
+ 35 ParkSkyline/Skyline_wheel/WheelStand  [decor] (-31.7, 10.8, -73.8) 10.3×6.7 м, h -0.0..11.1
+ 36 ParkSkyline/ThemeAttraction/Arch  [decor] (0.0, 17.2, 48.9) 16.1×2.3 м, h 16.1..18.4
+ 37 ParkSkyline/ThemeAttraction/GateBall  [decor] (-10.4, 26.0, 48.9) 1.4×1.4 м, h 25.3..26.7
+ 38 ParkSkyline/ThemeAttraction/GateBall  [decor] (10.4, 26.0, 48.9) 1.4×1.4 м, h 25.3..26.7
+ 39 ParkSkyline/ThemeAttraction/GateCap  [decor] (-10.4, 20.7, 48.9) 6.7×6.7 м, h 20.7..25.3
+ 40 ParkSkyline/ThemeAttraction/GateCap  [decor] (10.4, 20.7, 48.9) 6.7×6.7 м, h 20.7..25.3
+ 41 ParkSkyline/ThemeAttraction/GateTower  [decor] (-10.4, 10.4, 48.9) 4.6×4.6 м, h 0.0..20.7
+ 42 ParkSkyline/ThemeAttraction/GateTower  [decor] (10.4, 10.4, 48.9) 4.6×4.6 м, h 0.0..20.7
+ 43 ParkSkyline/ThemeAttraction/Shutter  [decor] (0.0, 7.5, 48.9) 16.1×0.4 м, h 0.0..14.9
+ 44 ParkSkyline/ThemeAttraction/SignBoard  [decor] (0.0, 20.7, 48.4) 14.0×0.7 м, h 18.0..23.4
    /SideWall* ×16  [wall] x -39..39, z -13..13
- 29 SignalTower/Mast  [decor] (-45.0, 5.0, 30.0) 1.0×1.0 м, h 0.0..10.0
- 30 SignalTower/WindSign  [mover] (-45.0, 10.0, 30.0)
- 31 SignalTower/WindSign/SignA  [decor] (-45.0, 10.0, 30.0) 5.0×0.3 м, h 9.8..10.2
- 32 SignalTower/WindSign/SignB  [decor] (-45.0, 10.0, 30.0) 0.4×0.3 м, h 7.5..12.5
- 33 Spawn_0  [spawn] (-36.0, 1.0, -22.0)
- 34 Spawn_1  [spawn] (-16.0, 1.0, -22.0)
- 35 Spawn_2  [spawn] (4.0, 1.0, -22.0)
- 36 Spawn_3  [spawn] (24.0, 1.0, -22.0)
- 37 Spawn_4  [spawn] (-36.0, 1.0, 4.0)
- 38 Spawn_5  [spawn] (-16.0, 1.0, 4.0)
- 39 Spawn_6  [spawn] (4.0, 1.0, 4.0)
- 40 Spawn_7  [spawn] (24.0, 1.0, 4.0)
- 41 Stage_0/MazePlay/ExitScore_0  [velocity] (-24.0, 1.0, -4.0)
- 42 Stage_0/MazePlay/ExitScore_1  [velocity] (-4.0, 1.0, -4.0)
- 43 Stage_0/MazePlay/ExitScore_2  [velocity] (16.0, 1.0, -4.0)
- 44 Stage_0/MazePlay/ExitScore_3  [velocity] (36.0, 1.0, -4.0)
- 45 Stage_0/MazePlay/ExitScore_4  [velocity] (-24.0, 1.0, 22.0)
- 46 Stage_0/MazePlay/ExitScore_5  [velocity] (-4.0, 1.0, 22.0)
- 47 Stage_0/MazePlay/ExitScore_6  [velocity] (16.0, 1.0, 22.0)
- 48 Stage_0/MazePlay/ExitScore_7  [velocity] (36.0, 1.0, 22.0)
- 49 Stage_0/MazePlay/SideToken_0  [trigger] (-24.0, 1.0, -13.0)
- 50 Stage_0/MazePlay/SideToken_1  [trigger] (-4.0, 1.0, -13.0)
- 51 Stage_0/MazePlay/SideToken_2  [trigger] (16.0, 1.0, -13.0)
- 52 Stage_0/MazePlay/SideToken_3  [trigger] (36.0, 1.0, -13.0)
- 53 Stage_0/MazePlay/SideToken_4  [trigger] (-24.0, 1.0, 13.0)
- 54 Stage_0/MazePlay/SideToken_5  [trigger] (-4.0, 1.0, 13.0)
- 55 Stage_0/MazePlay/SideToken_6  [trigger] (16.0, 1.0, 13.0)
- 56 Stage_0/MazePlay/SideToken_7  [trigger] (36.0, 1.0, 13.0)
- 57 Stage_0/MazePlay/SideToken_0/Token  [decor] (-24.0, 1.0, -13.0) 0.8×0.8 м, h 0.6..1.4
- 58 Stage_0/MazePlay/SideToken_1/Token  [decor] (-4.0, 1.0, -13.0) 0.8×0.8 м, h 0.6..1.4
- 59 Stage_0/MazePlay/SideToken_2/Token  [decor] (16.0, 1.0, -13.0) 0.8×0.8 м, h 0.6..1.4
- 60 Stage_0/MazePlay/SideToken_3/Token  [decor] (36.0, 1.0, -13.0) 0.8×0.8 м, h 0.6..1.4
- 61 Stage_0/MazePlay/SideToken_4/Token  [decor] (-24.0, 1.0, 13.0) 0.8×0.8 м, h 0.6..1.4
- 62 Stage_0/MazePlay/SideToken_5/Token  [decor] (-4.0, 1.0, 13.0) 0.8×0.8 м, h 0.6..1.4
- 63 Stage_0/MazePlay/SideToken_6/Token  [decor] (16.0, 1.0, 13.0) 0.8×0.8 м, h 0.6..1.4
- 64 Stage_0/MazePlay/SideToken_7/Token  [decor] (36.0, 1.0, 13.0) 0.8×0.8 м, h 0.6..1.4
- 65 Stage_0/TimedGate_0_-1  [wall] (-30.0, 1.0, -17.0) 3.0×0.5 м, h 0.0..2.0
- 66 Stage_0/TimedGate_0_1  [wall] (-30.0, 1.0, -9.0) 3.0×0.5 м, h 0.0..2.0
- 67 Stage_0/TimedGate_1_-1  [wall] (-10.0, 1.0, -17.0) 3.0×0.5 м, h 0.0..2.0
- 68 Stage_0/TimedGate_1_1  [wall] (-10.0, 1.0, -9.0) 3.0×0.5 м, h 0.0..2.0
- 69 Stage_0/TimedGate_2_-1  [wall] (10.0, 1.0, -17.0) 3.0×0.5 м, h 0.0..2.0
- 70 Stage_0/TimedGate_2_1  [wall] (10.0, 1.0, -9.0) 3.0×0.5 м, h 0.0..2.0
- 71 Stage_0/TimedGate_3_-1  [wall] (30.0, 1.0, -17.0) 3.0×0.5 м, h 0.0..2.0
- 72 Stage_0/TimedGate_3_1  [wall] (30.0, 1.0, -9.0) 3.0×0.5 м, h 0.0..2.0
- 73 Stage_0/TimedGate_4_-1  [wall] (-30.0, 1.0, 9.0) 3.0×0.5 м, h 0.0..2.0
- 74 Stage_0/TimedGate_4_1  [wall] (-30.0, 1.0, 17.0) 3.0×0.5 м, h 0.0..2.0
- 75 Stage_0/TimedGate_5_-1  [wall] (-10.0, 1.0, 9.0) 3.0×0.5 м, h 0.0..2.0
- 76 Stage_0/TimedGate_5_1  [wall] (-10.0, 1.0, 17.0) 3.0×0.5 м, h 0.0..2.0
- 77 Stage_0/TimedGate_6_-1  [wall] (10.0, 1.0, 9.0) 3.0×0.5 м, h 0.0..2.0
- 78 Stage_0/TimedGate_6_1  [wall] (10.0, 1.0, 17.0) 3.0×0.5 м, h 0.0..2.0
- 79 Stage_0/TimedGate_7_-1  [wall] (30.0, 1.0, 9.0) 3.0×0.5 м, h 0.0..2.0
- 80 Stage_0/TimedGate_7_1  [wall] (30.0, 1.0, 17.0) 3.0×0.5 м, h 0.0..2.0
+ 45 Spawn_0  [spawn] (-36.0, 1.0, -22.0)
+ 46 Spawn_1  [spawn] (-16.0, 1.0, -22.0)
+ 47 Spawn_2  [spawn] (4.0, 1.0, -22.0)
+ 48 Spawn_3  [spawn] (24.0, 1.0, -22.0)
+ 49 Spawn_4  [spawn] (-36.0, 1.0, 4.0)
+ 50 Spawn_5  [spawn] (-16.0, 1.0, 4.0)
+ 51 Spawn_6  [spawn] (4.0, 1.0, 4.0)
+ 52 Spawn_7  [spawn] (24.0, 1.0, 4.0)
+ 53 Stage_0/MazePlay/ExitScore_0  [velocity] (-24.0, 1.0, -4.0)
+ 54 Stage_0/MazePlay/ExitScore_1  [velocity] (-4.0, 1.0, -4.0)
+ 55 Stage_0/MazePlay/ExitScore_2  [velocity] (16.0, 1.0, -4.0)
+ 56 Stage_0/MazePlay/ExitScore_3  [velocity] (36.0, 1.0, -4.0)
+ 57 Stage_0/MazePlay/ExitScore_4  [velocity] (-24.0, 1.0, 22.0)
+ 58 Stage_0/MazePlay/ExitScore_5  [velocity] (-4.0, 1.0, 22.0)
+ 59 Stage_0/MazePlay/ExitScore_6  [velocity] (16.0, 1.0, 22.0)
+ 60 Stage_0/MazePlay/ExitScore_7  [velocity] (36.0, 1.0, 22.0)
+ 61 Stage_0/MazePlay/SideToken_0  [trigger] (-24.0, 1.0, -13.0)
+ 62 Stage_0/MazePlay/SideToken_1  [trigger] (-4.0, 1.0, -13.0)
+ 63 Stage_0/MazePlay/SideToken_2  [trigger] (16.0, 1.0, -13.0)
+ 64 Stage_0/MazePlay/SideToken_3  [trigger] (36.0, 1.0, -13.0)
+ 65 Stage_0/MazePlay/SideToken_4  [trigger] (-24.0, 1.0, 13.0)
+ 66 Stage_0/MazePlay/SideToken_5  [trigger] (-4.0, 1.0, 13.0)
+ 67 Stage_0/MazePlay/SideToken_6  [trigger] (16.0, 1.0, 13.0)
+ 68 Stage_0/MazePlay/SideToken_7  [trigger] (36.0, 1.0, 13.0)
+ 69 Stage_0/MazePlay/SideToken_0/Token  [decor] (-24.0, 1.0, -13.0) 0.8×0.8 м, h 0.6..1.4
+ 70 Stage_0/MazePlay/SideToken_1/Token  [decor] (-4.0, 1.0, -13.0) 0.8×0.8 м, h 0.6..1.4
+ 71 Stage_0/MazePlay/SideToken_2/Token  [decor] (16.0, 1.0, -13.0) 0.8×0.8 м, h 0.6..1.4
+ 72 Stage_0/MazePlay/SideToken_3/Token  [decor] (36.0, 1.0, -13.0) 0.8×0.8 м, h 0.6..1.4
+ 73 Stage_0/MazePlay/SideToken_4/Token  [decor] (-24.0, 1.0, 13.0) 0.8×0.8 м, h 0.6..1.4
+ 74 Stage_0/MazePlay/SideToken_5/Token  [decor] (-4.0, 1.0, 13.0) 0.8×0.8 м, h 0.6..1.4
+ 75 Stage_0/MazePlay/SideToken_6/Token  [decor] (16.0, 1.0, 13.0) 0.8×0.8 м, h 0.6..1.4
+ 76 Stage_0/MazePlay/SideToken_7/Token  [decor] (36.0, 1.0, 13.0) 0.8×0.8 м, h 0.6..1.4
+ 77 Stage_0/TimedGate_0_-1  [wall] (-30.0, 1.0, -17.0) 3.0×0.5 м, h 0.0..2.0
+ 78 Stage_0/TimedGate_0_1  [wall] (-30.0, 1.0, -9.0) 3.0×0.5 м, h 0.0..2.0
+ 79 Stage_0/TimedGate_1_-1  [wall] (-10.0, 1.0, -17.0) 3.0×0.5 м, h 0.0..2.0
+ 80 Stage_0/TimedGate_1_1  [wall] (-10.0, 1.0, -9.0) 3.0×0.5 м, h 0.0..2.0
+ 81 Stage_0/TimedGate_2_-1  [wall] (10.0, 1.0, -17.0) 3.0×0.5 м, h 0.0..2.0
+ 82 Stage_0/TimedGate_2_1  [wall] (10.0, 1.0, -9.0) 3.0×0.5 м, h 0.0..2.0
+ 83 Stage_0/TimedGate_3_-1  [wall] (30.0, 1.0, -17.0) 3.0×0.5 м, h 0.0..2.0
+ 84 Stage_0/TimedGate_3_1  [wall] (30.0, 1.0, -9.0) 3.0×0.5 м, h 0.0..2.0
+ 85 Stage_0/TimedGate_4_-1  [wall] (-30.0, 1.0, 9.0) 3.0×0.5 м, h 0.0..2.0
+ 86 Stage_0/TimedGate_4_1  [wall] (-30.0, 1.0, 17.0) 3.0×0.5 м, h 0.0..2.0
+ 87 Stage_0/TimedGate_5_-1  [wall] (-10.0, 1.0, 9.0) 3.0×0.5 м, h 0.0..2.0
+ 88 Stage_0/TimedGate_5_1  [wall] (-10.0, 1.0, 17.0) 3.0×0.5 м, h 0.0..2.0
+ 89 Stage_0/TimedGate_6_-1  [wall] (10.0, 1.0, 9.0) 3.0×0.5 м, h 0.0..2.0
+ 90 Stage_0/TimedGate_6_1  [wall] (10.0, 1.0, 17.0) 3.0×0.5 м, h 0.0..2.0
+ 91 Stage_0/TimedGate_7_-1  [wall] (30.0, 1.0, 9.0) 3.0×0.5 м, h 0.0..2.0
+ 92 Stage_0/TimedGate_7_1  [wall] (30.0, 1.0, 17.0) 3.0×0.5 м, h 0.0..2.0
 ```
 
 Цвета: серый — пол; оранжевый — стены (выше прыжка); жёлтый — низкие препятствия (перепрыгнуть); зелёный — декор без коллизии; ярче = выше. Синий — вода; красная штриховка — триггер с Kill/Damage; оранжевая рамка — триггер скорости/гравитации; жёлтая пунктирная — прочие триггеры; зелёные точки — стартовые спавны, голубые квадраты — респаун; золотые — спавнеры/предметы; розовые круги — Mover/Simple Animator; розовый пунктир — пустая клетка. Голубые линии и точки — сетка ботов (AI Navigation Node; точка ближе к концу линии — направление связи; белые узлы — выше пола, на крышах); золотые кольца — точки, из которых спавнер выбирает место (OnTargets).
