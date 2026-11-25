@@ -42,6 +42,8 @@ RAMP_W, RAMP_LEN = 2.4, 3.6                  # 1.4 м на 3.6 м — 21° (Masc
 SPAWN_R = 9.0         # общий круг старта вокруг манежа: до первой ваты в центре всем 9 м
 ROUND = 60.0
 CARRY_SPEED = 0.8     # с ватой бег ×0.8 (4.8 м/с): догоняющий сокращает разрыв на 1.2 м/с — 3 м за 2.5 с
+BLUE_POINTS, BLUE_SPEED = 2, 0.6   # голубая «липкая» вата (ревью 2026-11-22): +2/с, но бег ×0.6 (3.6 м/с) —
+#                                   догоняющий сокращает разрыв на 2.4 м/с, держать её дольше 3–4 с трудно
 PUNCH_STUN = 1.0      # удар оглушает на 1 с: вата успевает упасть впереди, ударивший — добежать (DESIGN.md, «Отбор»)
 STUN_IMMUNITY = 1.5   # после оглушения 1.5 с неуязвимости к нему — без цепных станов (вату ронять всё равно можно)
 SWAT_COOLDOWN = 1.2   # взмах ватой: перезарядка 1.2 с. Не оглушает (бэклог 2026-10-27; было 1 с): владелец, ударив
@@ -137,21 +139,21 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
     swat["meleeInfo"].update(damage=0, range=2.0, attackAnimation=1)   # Swing
     swat.update(stunOnHit=SWAT_STUN, stunDuration=PUNCH_STUN if SWAT_STUN else 0.0)
 
-    def floss_item(iname, visual, tint):
+    def floss_item(iname, visual, tint, points=1, speed=CARRY_SPEED):
         # очки — 'While Held' раз в секунду владельцу (ModItem.UpdateHeld: Source — держащий игрок, выполняет владелец).
         # Подбор — касанием (ModItemTrigger.OnTriggerEnter на сервере). UniquePickup: держащий вторую вату не берёт.
         # CanBeDropped выкл. — кнопкой сброса вату не выбросить; Drop Minigame Item этот флаг не проверяет
         return mod.add_prefab(obj(iname).item(
             ItemType.WEAPON, visual_prefab_guid=visual.guid, weapon_info=swat, cooldown=SWAT_COOLDOWN,
-            while_held=[act_change_score(1, Op.ADD, Targets.SOURCE)],
-            on_pickup=[act_modify_player_speed(CARRY_SPEED, Targets.SOURCE),
+            while_held=[act_change_score(points, Op.ADD, Targets.SOURCE)],
+            on_pickup=[act_modify_player_speed(speed, Targets.SOURCE),
                        act_spawn_effect(Effect.SPARKLES, Targets.SOURCE),
                        act_play_sound(pickup_wav.guid, 0.8, Targets.RECEIVER)],
             on_drop=[act_modify_player_speed(1.0, Targets.SOURCE)],
             unique_pickup=True, can_drop=False, disappear_when_dropped=False, auto_drop=False, drop_on_death=True))
 
     floss1 = floss_item("Floss Item", floss_visual("Floss Visual", PINK), PINK)
-    floss2 = floss_item("Floss Item Blue", floss_visual("Floss Visual Blue", BLUE), BLUE)
+    floss2 = floss_item("Floss Item Blue", floss_visual("Floss Visual Blue", BLUE), BLUE, BLUE_POINTS, BLUE_SPEED)
 
     # --- пол, манеж, стены шатра
     world = mod.add(obj("World"))
@@ -324,7 +326,8 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
         act_wait(T_FLOSS2 - T_SWEEP_A),
         act_set_active(ActiveState.ENABLED, [floss2_spawner.transform_guid]),
         act_play_sound(pickup_wav.guid, 1.0, Targets.RECEIVER),
-        act_show_message("Вторая вата — голубая, у края! / A second, blue candy by the wall!", 3.0),
+        act_show_message("Голубая липкая вата у края: +2 в секунду, но с ней не побегаешь! / "
+                         "Sticky blue candy by the wall: +2 a second, but it slows you down!", 3.5),
         act_wait(T_SWEEP_B - T_FLOSS2),
         act_set_active(ActiveState.ENABLED, [sweep_b.transform_guid]),
         act_play_sound(creak_wav.guid, 1.0, Targets.RECEIVER),

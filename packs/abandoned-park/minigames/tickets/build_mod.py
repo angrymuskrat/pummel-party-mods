@@ -53,6 +53,13 @@ JACKPOT_POINTS = ((2.0, -0.9), (5.0, 4.0), (-5.0, 4.0), (1.5, 8.9))   # у кр�
 # пуст, и Change Score на него ничего не делает — столкнувший в пруд награды не получает
 HEALTH = 2
 KILL_REWARD = 1
+# золотой билет (ревью 2026-11-22, «золотой шар» из архивного Balloon Pop): один на всех, раз за раунд, на крыше
+# карусели. Обычный билет крыши карусели в этот момент выключается — иначе на оси лежали бы два билета разом
+GOLD_AT = 30.0
+GOLD_VALUE = 3
+# в каждом из восьми проходов между киосками по точке (было 4 через один — все против диагональных спавнов,
+# поэтому спавны на осях бежали к билетам дальше: разброс ×1.59, plan_view 2026-11-12)
+GAP_POINTS = 8
 
 
 def booth_angle(i):
@@ -129,6 +136,17 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
         on_pickup=[act_change_score(JACKPOT_VALUE, Op.ADD, Targets.SOURCE),
                    act_spawn_effect(Effect.CONFETTI, Targets.RECEIVER),
                    act_play_sound(pickup_wav.guid, 1.0, Targets.RECEIVER)],
+        can_drop=False, disappear_when_dropped=True, auto_drop=True, drop_after=0.0))
+    # золотой билет: тот же механизм, ×3, насыщенно-золотой (обычный — бледно-жёлтый ×1.5, большой у пруда — красный)
+    gold_visual = mod.add_prefab(obj("Gold Visual", pos=(0, 0.6, 0), rot=(90, 0, 15), scale=(3.0, 3.0, 3.0))
+                                 .prop(ticket_obj.guid, collision=Collision.NONE, tint=(1.0, 0.72, 0.0, 1)))
+    gold_item = mod.add_prefab(obj("Gold Item").item(
+        ItemType.WEAPON, visual_prefab_guid=gold_visual.guid, weapon_info=ticket_weapon,
+        on_pickup=[act_change_score(GOLD_VALUE, Op.ADD, Targets.SOURCE),
+                   act_spawn_effect(Effect.CONFETTI, Targets.RECEIVER),
+                   act_play_sound(pickup_wav.guid, 1.0, Targets.RECEIVER),
+                   act_show_message(f"Золотой билет: +{GOLD_VALUE}! / Golden ticket: +{GOLD_VALUE}!", 2.5,
+                                    MsgTarget.EVERYONE)],
         can_drop=False, disappear_when_dropped=True, auto_drop=True, drop_after=0.0))
 
     # --- игровой пол и киоски
@@ -310,14 +328,16 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
     inner = (CAROUSEL[0] + 1.0, 0.6, CAROUSEL[2])
     ticket_spawner("Carousel_Inner", inner)
     top = (CAROUSEL[0], CAROUSEL_ROOF_Y + 4.35 * 0.25 + 0.6, CAROUSEL[2])   # над осью: точка на вращающейся крыше не движется
-    ticket_spawner("Carousel_Roof", top)
+    carousel_roof = ticket_spawner("Carousel_Roof", top)
+    gold_mark = spawners.add(obj("Gold_Point", pos=top))   # куда Spawn Prefab ставит золотой билет
     specials += [{"name": "Nav_CarouselInner", "pos": (inner[0], 0.5, inner[2]), "kind": "ground"},
                  {"name": "Nav_CarouselRoof", "pos": (top[0], top[1] - 0.1, top[2]), "kind": "roof", "pad": "Nav_Pad_7"}]
     # случайные: один спавнер держит RANDOM_COUNT билетов, каждый раз в свободной из 12 точек (ModSpawner.Spawn)
     points = [(sx * 15.0, sz * 15.6) for sx, sz in CORNERS]                                   # угловые сцены
     points += [(10.5, 0.0), (0.0, 10.5), (-10.5, 0.0), (0.0, -10.5)]                          # между батутами
-    points += [(14.5 * math.cos(math.radians(33.75 + 90 * k)), 14.5 * math.sin(math.radians(33.75 + 90 * k)))
-               for k in range(4)]                                                             # за киосками
+    points += [(14.5 * math.cos(math.radians(33.75 + 360 / GAP_POINTS * k)),
+                14.5 * math.sin(math.radians(33.75 + 360 / GAP_POINTS * k)))
+               for k in range(GAP_POINTS)]                                                    # в проходах за киосками
     targets = spawners.add(obj("Random_Points"))
     point_objs = [targets.add(obj(f"Point_{k}", pos=(x, 0.6, z))) for k, (x, z) in enumerate(points)]
     ticket_spawner("Random", (0, 0.6, 0), location=SpawnerLocation.ON_TARGETS,
@@ -333,7 +353,14 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
 
     mod.add(obj("Director").logic(trig_round_start(
         act_show_message("Собери билеты! / Grab the tickets!", 3.0),
-        act_wait(JACKPOT_AT),
+        act_wait(GOLD_AT),
+        act_set_active(ActiveState.DISABLED, [carousel_roof.transform_guid]),
+        act_spawn_prefab([gold_item.guid], Targets.ADVANCED, [gold_mark.transform_guid]),
+        act_spawn_effect(Effect.SPARKLES, Targets.ADVANCED, [gold_mark.transform_guid]),
+        act_play_sound(pickup_wav.guid, 1.0, Targets.RECEIVER),
+        act_show_message(f"Золотой билет на крыше карусели: +{GOLD_VALUE}, один на всех! / "
+                         f"Golden ticket on the carousel roof: +{GOLD_VALUE}, only one!", 3.0),
+        act_wait(JACKPOT_AT - GOLD_AT),
         act_set_active(ActiveState.ENABLED, [jackpot.transform_guid]),
         act_play_sound(pickup_wav.guid, 1.0, Targets.RECEIVER),
         act_show_message(f"Большой билет у пруда: +{JACKPOT_VALUE}! / Jackpot by the pond: +{JACKPOT_VALUE}!", 3.0))))
