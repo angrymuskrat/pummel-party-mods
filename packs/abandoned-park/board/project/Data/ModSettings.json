@@ -1,0 +1,130 @@
+{
+    "Version": 0,
+    "CameraSettings": {
+        "CameraMode": 0,
+        "CameraViewAngle": 37.5,
+        "CameraFov": 60.0,
+        "CameraDistance": 13.0,
+        "CameraSize": 5.0
+    },
+    "CustomSpaceSettings": {
+        "m_customSpacePrefabs": [
+            {
+                "m_assetGUID": {
+                    "serializedGuid": "3aaf752e-7171-44eb-b6ec-e5112c60c24f"
+                },
+                "m_asset": {
+                    "enabled": true,
+                    "name": "ShopSpace",
+                    "guid": {
+                        "serializedGuid": "3aaf752e-7171-44eb-b6ec-e5112c60c24f"
+                    },
+                    "tags": [
+                        "prefabs"
+                    ],
+                    "assetTypeString": "",
+                    "atlasIndex": 2,
+                    "atlasPtrIndex": 2147483647,
+                    "assetLocation": {
+                        "serializedGuid": "757b15db-4305-4406-b767-1ec002daa769"
+                    },
+                    "assetFolder": "/Prefabs/",
+                    "isEnabled": true
+                }
+            },
+            {
+                "m_assetGUID": {
+                    "serializedGuid": "9d41ba87-02a1-4eb8-8f10-629a3a158fb1"
+                },
+                "m_asset": {
+                    "enabled": true,
+                    "name": "CarouselJunction",
+                    "guid": {
+                        "serializedGuid": "9d41ba87-02a1-4eb8-8f10-629a3a158fb1"
+                    },
+                    "tags": [
+                        "prefabs"
+                    ],
+                    "assetTypeString": "",
+                    "atlasIndex": 2,
+                    "atlasPtrIndex": 2147483647,
+                    "assetLocation": {
+                        "serializedGuid": "757b15db-4305-4406-b767-1ec002daa769"
+                    },
+                    "assetFolder": "/Prefabs/",
+                    "isEnabled": true
+                }
+            },
+            {
+                "m_assetGUID": {
+                    "serializedGuid": "c0a423d0-0da7-41e9-b91b-1757113fc060"
+                },
+                "m_asset": {
+                    "enabled": true,
+                    "name": "CoasterGate",
+                    "guid": {
+                        "serializedGuid": "c0a423d0-0da7-41e9-b91b-1757113fc060"
+                    },
+                    "tags": [
+                        "prefabs"
+                    ],
+                    "assetTypeString": "",
+                    "atlasIndex": 2,
+                    "atlasPtrIndex": 2147483647,
+                    "assetLocation": {
+                        "serializedGuid": "757b15db-4305-4406-b767-1ec002daa769"
+                    },
+                    "assetFolder": "/Prefabs/",
+                    "isEnabled": true
+                }
+            },
+            {
+                "m_assetGUID": {
+                    "serializedGuid": "cd3d2c77-e68f-431c-b3ec-eb319d4e6082"
+                },
+                "m_asset": {
+                    "enabled": true,
+                    "name": "CoasterStation",
+                    "guid": {
+                        "serializedGuid": "cd3d2c77-e68f-431c-b3ec-eb319d4e6082"
+                    },
+                    "tags": [
+                        "prefabs"
+                    ],
+                    "assetTypeString": "",
+                    "atlasIndex": 2,
+                    "atlasPtrIndex": 2147483647,
+                    "assetLocation": {
+                        "serializedGuid": "757b15db-4305-4406-b767-1ec002daa769"
+                    },
+                    "assetFolder": "/Prefabs/",
+                    "isEnabled": true
+                }
+            },
+            {
+                "m_assetGUID": {
+                    "serializedGuid": "f0b070c0-cad4-44a5-9a1d-e6af4561b0d6"
+                },
+                "m_asset": {
+                    "enabled": true,
+                    "name": "WheelSpace",
+                    "guid": {
+                        "serializedGuid": "f0b070c0-cad4-44a5-9a1d-e6af4561b0d6"
+                    },
+                    "tags": [
+                        "prefabs"
+                    ],
+                    "assetTypeString": "",
+                    "atlasIndex": 2,
+                    "atlasPtrIndex": 2147483647,
+                    "assetLocation": {
+                        "serializedGuid": "757b15db-4305-4406-b767-1ec002daa769"
+                    },
+                    "assetFolder": "/Prefabs/",
+                    "isEnabled": true
+                }
+            }
+        ]
+    },
+    "UseCustomBoardSize": false
+}

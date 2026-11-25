@@ -1,0 +1,490 @@
+{
+  "slug": "midnight-parade",
+  "name": "Midnight Parade",
+  "trials": 5,
+  "reveal": 6,
+  "answer_time": 4.5,
+  "total_duration": 59.5,
+  "trial_variants": [
+    {
+      "trial": 0,
+      "variant": 0,
+      "scores": [
+        0,
+        0,
+        1,
+        3,
+        1,
+        0
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "026e8b0d-2a97-43d5-8a66-5ab475249cae",
+      "variant_transform": "74ce867e-a2ab-4982-b70e-ae6688bd48a2",
+      "answer_group": "4a661b59-5f9d-4373-b5d2-b8a1e69cd35b",
+      "score_group": "ae79e6ed-2ac8-469d-8df8-0a96ed875687"
+    },
+    {
+      "trial": 0,
+      "variant": 1,
+      "scores": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        1
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "c10f0ee6-d3d6-4eb4-9fff-6ce7ec615cc9",
+      "variant_transform": "0fee9e10-3f16-4616-b6b9-ef6946318461",
+      "answer_group": "3e6ba9b9-49aa-466f-ba2d-3b0a1df8f1ed",
+      "score_group": "ca1a5a37-2211-427c-b0ef-a315fc2c4965"
+    },
+    {
+      "trial": 0,
+      "variant": 2,
+      "scores": [
+        0,
+        0,
+        1,
+        3,
+        1,
+        0
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "4e077a75-542e-4163-b13b-342f4f978d61",
+      "variant_transform": "7240aa00-5b40-4ec6-bf5b-899c8dfdce71",
+      "answer_group": "939ae79e-092a-4c82-9286-e41de7d3f4bc",
+      "score_group": "9a9ab322-e54e-434a-9c4b-95e6077c15c9"
+    },
+    {
+      "trial": 0,
+      "variant": 3,
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "b0e95575-96a6-4921-af56-232f2675c88f",
+      "variant_transform": "a5e8deb5-e1bb-4233-9be5-7db875f2b7b9",
+      "answer_group": "bb5f8533-ba81-4005-9f21-039b4434f073",
+      "score_group": "691bc4d4-4eb5-4478-94cf-e6e778668896"
+    },
+    {
+      "trial": 1,
+      "variant": 0,
+      "scores": [
+        0,
+        1,
+        3,
+        1,
+        0,
+        0
+      ],
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "selector": "4e211dde-4de0-4a96-b12b-707028f81db3",
+      "variant_transform": "4dd9e32a-a9f9-47fe-985e-a0171e32ac37",
+      "answer_group": "b611606d-33ee-43b1-a385-9e7c8410d744",
+      "score_group": "3cdab07d-ce73-4556-af58-9a5d7e65fd59"
+    },
+    {
+      "trial": 1,
+      "variant": 1,
+      "scores": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        1
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "d203876d-9f0b-4ce6-aca5-b7ffaef16e22",
+      "variant_transform": "59309fa0-a229-4b99-944c-1147fd3d516f",
+      "answer_group": "2403c705-2071-48ff-95b6-3ac36bc245f4",
+      "score_group": "9a991996-329d-47fd-9a38-c43756ac1677"
+    },
+    {
+      "trial": 1,
+      "variant": 2,
+      "scores": [
+        0,
+        0,
+        1,
+        3,
+        1,
+        0
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "9ed36486-16a5-45a2-b296-e9391dcb296a",
+      "variant_transform": "557d2e7b-b7ce-4fba-a62b-921a739df8ea",
+      "answer_group": "913c7458-9309-448c-8371-a8fff62d6dca",
+      "score_group": "adff3667-0893-412b-bec3-1a7219ebc8b7"
+    },
+    {
+      "trial": 1,
+      "variant": 3,
+      "scores": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        1
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "e7b9bcad-22df-4011-ac42-fc48ddd5b28b",
+      "variant_transform": "8dac2c02-24ae-4c50-9223-8e079e77070d",
+      "answer_group": "9cb23e9d-adf6-4d85-a9d7-a18dd56bc70e",
+      "score_group": "ef29e5f5-f0e6-4f76-8865-61e551328a5f"
+    },
+    {
+      "trial": 2,
+      "variant": 0,
+      "scores": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        1
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "dfdbcdea-b1bc-4367-99f8-e86408c3fd3a",
+      "variant_transform": "a5713854-433f-4689-b8f8-ae1f473b5973",
+      "answer_group": "51976e36-954e-4248-8033-3e6e92d47c28",
+      "score_group": "f11830ea-d47f-4a9c-ba06-a989d1d6e5b2"
+    },
+    {
+      "trial": 2,
+      "variant": 1,
+      "scores": [
+        0,
+        1,
+        3,
+        1,
+        0,
+        0
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "090c26c2-73f6-469d-a986-909e9398c62f",
+      "variant_transform": "dda240a9-3144-4321-a8cf-928ddf0d39d7",
+      "answer_group": "beba13e7-7723-41f4-b66f-b95c09db1e13",
+      "score_group": "7cd7cea7-3fd4-4496-934e-e819e045aa4a"
+    },
+    {
+      "trial": 2,
+      "variant": 2,
+      "scores": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        1
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "2e23bdb0-8597-4976-8c77-29b3a663d865",
+      "variant_transform": "92e69370-ebd4-44fc-b6bf-41ade2338ef2",
+      "answer_group": "3daad4bf-3cae-4b5d-a81a-bc27a006fe35",
+      "score_group": "22f51a07-e500-485a-8d5b-51acdd1a16f6"
+    },
+    {
+      "trial": 2,
+      "variant": 3,
+      "scores": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        1
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "723c412a-8ea1-4fa8-b666-5a758fe2658a",
+      "variant_transform": "f13c592e-0f4a-43e8-8630-6ec50a2b38c7",
+      "answer_group": "d77aabf7-bb69-4d99-90ab-a06cdc5f5835",
+      "score_group": "88f236e4-35e1-47b6-8dd5-10dd5f7ba362"
+    },
+    {
+      "trial": 3,
+      "variant": 0,
+      "scores": [
+        0,
+        0,
+        1,
+        3,
+        1,
+        0
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "cc5e1e2c-bb64-4197-b20a-1a87f8e9b399",
+      "variant_transform": "ecf934a2-4b5f-41ac-ab86-a517a53ff87e",
+      "answer_group": "ec46663a-c2db-4656-94eb-37bfe3966e6d",
+      "score_group": "387a3b1c-9b46-4752-b4a7-a3931fc30ed1"
+    },
+    {
+      "trial": 3,
+      "variant": 1,
+      "scores": [
+        0,
+        0,
+        1,
+        3,
+        1,
+        0
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "dd1a72eb-9053-4c7b-8459-6a281a06c04b",
+      "variant_transform": "368c8de7-d03e-4635-b03e-4b6062c6a88f",
+      "answer_group": "3094c94d-09b9-483b-9ba6-e8cffe58744c",
+      "score_group": "0bd5492d-e46e-44cb-aa69-2ef3e9212cbb"
+    },
+    {
+      "trial": 3,
+      "variant": 2,
+      "scores": [
+        0,
+        1,
+        3,
+        1,
+        0,
+        0
+      ],
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "selector": "fbd91cc9-ee7c-4a20-aa79-d62eb8a33d8f",
+      "variant_transform": "74f15e3c-443b-4899-8069-cee0b274c160",
+      "answer_group": "ffcf5f98-240f-4321-bf99-d4f87e5a2eac",
+      "score_group": "4a8d7826-6903-4b9a-8312-04afcebad272"
+    },
+    {
+      "trial": 3,
+      "variant": 3,
+      "scores": [
+        0,
+        1,
+        3,
+        1,
+        0,
+        0
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "4439fdfe-e1be-4f6e-9920-67b171f7f10f",
+      "variant_transform": "cdd92a0b-839b-4d16-a0fd-4de4b6396481",
+      "answer_group": "6976e584-094d-4433-b6d7-2e8bb4247952",
+      "score_group": "a0ae1182-3dd2-4e85-a871-e70fc22901b1"
+    },
+    {
+      "trial": 4,
+      "variant": 0,
+      "scores": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        1
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "dd088bd9-d901-49c8-9e99-b812985a3d4d",
+      "variant_transform": "f79b2126-576e-47cb-87e6-bf98c8cb6592",
+      "answer_group": "6b35d5c8-22f4-428b-9920-5f90ae666735",
+      "score_group": "f1f78114-b4f3-4187-b3cf-778c55a2650a"
+    },
+    {
+      "trial": 4,
+      "variant": 1,
+      "scores": [
+        0,
+        1,
+        3,
+        1,
+        0,
+        0
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "7a2f12ef-f54f-4144-b8ad-cf48131de877",
+      "variant_transform": "b3e7f201-5be8-4148-820c-2872d731ad81",
+      "answer_group": "b8d2b01a-c8f2-40e8-8942-8e684199fbce",
+      "score_group": "5e2ebbc3-30b8-421b-a5cd-dc2ad6fd3b41"
+    },
+    {
+      "trial": 4,
+      "variant": 2,
+      "scores": [
+        0,
+        1,
+        3,
+        1,
+        0,
+        0
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "c93440ca-5b96-49bc-8b4c-10671cec633c",
+      "variant_transform": "63e5fe6b-2adc-424a-826a-71a17aca7db7",
+      "answer_group": "4f6a1251-9be2-47d5-887c-6e747107acff",
+      "score_group": "014d29a8-7343-4cac-bb93-59cd0874b270"
+    },
+    {
+      "trial": 4,
+      "variant": 3,
+      "scores": [
+        0,
+        1,
+        3,
+        1,
+        0,
+        0
+      ],
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "selector": "13e99210-17f6-426e-a881-3e31eedff3b7",
+      "variant_transform": "285ca742-887f-4975-92f6-7fab8c767b2f",
+      "answer_group": "b04c19c9-2ea9-41c5-b820-800a1653bbf6",
+      "score_group": "34a1eefd-3c73-46ee-afa2-a09349be249c"
+    }
+  ]
+}

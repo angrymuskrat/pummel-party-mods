@@ -149,6 +149,7 @@ def check_mod(folder,slug):
 def main():
     folder=Path(sys.argv[1]) if len(sys.argv)>1 else Path.home()/'AppData/LocalLow/Rebuilt Games/Pummel Party/WorkshopMods'
     for slug,name in NAMES.items():
+        if not (HERE/slug).is_dir(): continue   # игра в archive/ (2026-11-22)
         tasks=check_tasks(slug)
         result=check_mod(folder/name,slug)
         print(name,'PASS',tasks,'tasks',result)

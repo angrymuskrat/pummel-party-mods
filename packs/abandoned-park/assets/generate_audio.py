@@ -182,7 +182,64 @@ def target_clang():
                noise_burst(0.05, 0.001, 8000, 2000, rng, amp=0.6))
 
 
+def lamp_on():
+    """Включение прожектора 1 с: щелчок реле (короткий шум) и гул сети, который за 0.6 с нарастает до полной силы."""
+    import random
+    rng = random.Random("lamp_on")
+    n = int(RATE * 1.0)
+    hum = []
+    for i in range(n):
+        t = i / RATE
+        env = min(1.0, t / 0.6) * min(1.0, (1.0 - t) / 0.15)
+        s = 0.5 * math.sin(2 * math.pi * 100 * t) + 0.3 * math.sin(2 * math.pi * 200 * t) + 0.15 * math.sin(2 * math.pi * 300 * t)
+        hum.append(0.6 * env * s)
+    return place(hum, noise_burst(0.08, 0.002, 5000, 800, rng, amp=1.2), 0.0)
+
+
+def lamp_hum():
+    """Гул лампы 1 с, луп: 100 Гц с гармониками и лёгким дребезгом. Ровно 100 периодов — стык без щелчка."""
+    out = []
+    for i in range(RATE):
+        t = i / RATE
+        s = (0.45 * math.sin(2 * math.pi * 100 * t) + 0.25 * math.sin(2 * math.pi * 200 * t)
+             + 0.12 * math.sin(2 * math.pi * 300 * t) + 0.06 * (1 if math.sin(2 * math.pi * 100 * t) > 0 else -1))
+        out.append(0.5 * s * (0.85 + 0.15 * math.sin(2 * math.pi * 4 * t)))
+    return out
+
+
+def bump():
+    """Удар резинового бампера 0.45 с: глухой синус 150→70 Гц с дрожанием «боинг» и короткий шлепок шума."""
+    import random
+    rng = random.Random("bump")
+    n = int(RATE * 0.45)
+    out, phase = [], 0.0
+    for i in range(n):
+        t = i / RATE
+        f = 70 + 80 * math.exp(-t * 9) + 10 * math.sin(2 * math.pi * 14 * t) * math.exp(-t * 5)
+        phase += f / RATE
+        out.append(math.exp(-t * 8) * min(1.0, t / 0.003) * math.sin(2 * math.pi * phase))
+    return add(out, noise_burst(0.08, 0.002, 1800, 300, rng, amp=0.6))
+
+
+def glove_shot():
+    """Выстрел пружинной перчатки 0.35 с: «пру-инь» — тон взлетает 260→900 Гц с вибрато, в начале хлопок шума."""
+    import random
+    rng = random.Random("glove_shot")
+    n = int(RATE * 0.35)
+    out, phase = [], 0.0
+    for i in range(n):
+        t = i / RATE
+        f = 260 + 640 * (1 - math.exp(-t * 14)) + 40 * math.sin(2 * math.pi * 30 * t)
+        phase += f / RATE
+        out.append(0.6 * math.exp(-t * 9) * min(1.0, t / 0.004) * math.sin(2 * math.pi * phase))
+    return add(out, noise_burst(0.06, 0.002, 4000, 800, rng, amp=0.8))
+
+
 SOUNDS = {
+    "bump": bump,
+    "glove_shot": glove_shot,
+    "lamp_on": lamp_on,
+    "lamp_hum": lamp_hum,
     "target_clang": target_clang,
     "cannon_boom": cannon_boom,
     "ticket_pickup": ticket_pickup,

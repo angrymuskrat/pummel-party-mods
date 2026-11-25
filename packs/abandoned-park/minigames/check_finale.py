@@ -158,4 +158,5 @@ def check(slug,folder):
 
 if __name__=='__main__':
     folder=Path(sys.argv[1]) if len(sys.argv)>1 else Path.home()/'AppData/LocalLow/Rebuilt Games/Pummel Party/WorkshopMods'
-    for slug,name in NAMES.items(): print(name,'PASS',check(slug,folder/name))
+    for slug,name in NAMES.items():
+        if (HERE/slug).is_dir(): print(name,'PASS',check(slug,folder/name))   # archive/ пропускаем (2026-11-22)
