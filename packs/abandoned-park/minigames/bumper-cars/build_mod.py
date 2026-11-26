@@ -100,12 +100,15 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
     mod.music_guid = wav("carousel_music.wav").guid
     plate_mat = mod.add_material("RinkPlate", tex("rink_plate.png"), tiling=(1.0, 1.0))
     metal_mat = mod.add_material("RustMetal", tex("rust_metal.png"), tiling=(1.0, 1.0))
-    booth_mat = mod.add_material("RustBooth", tex("rust_booth.png"), tiling=(2.0, 2.0))
+    # одна текстура на два материала: второй add_file_asset того же файла перезаписывал .pmeta первого, и RustBooth
+    # ссылался на несуществующий ассет (аудит 2026-11-26; редактор при пересохранении молча убирал текстуру)
+    booth_tex = tex("rust_booth.png")
+    booth_mat = mod.add_material("RustBooth", booth_tex, tiling=(2.0, 2.0))
     dirt_mat = mod.add_material("Dirt", tex("dirt.png"), tiling=(20.0, 20.0))
     concrete_mat = mod.add_material("Concrete", tex("concrete.png"), tiling=(4.0, 1.0))
     rubber_mat = mod.add_material("Rubber", None, color=(0.09, 0.09, 0.1, 1), smoothness=0.15)
     glove_mat = mod.add_material("GloveRed", None, color=(0.8, 0.08, 0.06, 1), smoothness=0.6)
-    wreck_mat = mod.add_material("WreckPaint", tex("rust_booth.png"), tiling=(1.0, 1.0))
+    wreck_mat = mod.add_material("WreckPaint", booth_tex, tiling=(1.0, 1.0))
 
     def car_parts(root, body_tint=(1, 1, 1, 1), body_mat=None, pole_tilt=0.0, solid=False):
         """Машинка: корпус (без материала — его красит цвет игрока), резиновый бампер и штанга со своими материалами.

@@ -276,7 +276,7 @@
 
 - Этап 0: исходники Searchlights, Bumper Cars и доски, HP Ticket Rush, первая чистка `WorkshopMods`.
 - Этап 1: правки десятки. **Собран и установлен 2026-11-25**, ждёт плейтеста: Ticket Rush (8 точек в проходах, разброс старта ×1.15; золотой билет на 30-й секунде), Death Carousel (два раунда, своя копия карусели на раунд), Sugar Rush (голубая вата +2/с, ×0.6), Bumper Cars (перезарядка 1.4 с). Не меняли, причины — в DESIGN игр: Human Cannonball (бот берёт только первый узел-цель), Mascot Throne (первая корона уже равноудалена, ×1.93 — артефакт метрики), Searchlights (ускорение гниения вдвоём без счётчика не собрать, остаётся 3 с), контактный толчок Bumper Cars (нет события столкновения). Копия прежних проектов — `local/stage1-backup-2026-11-25` (не в git).
-- Этап 2: Last Sale → Service Tunnels → Broken Clock и False Alarm → Coaster Run → Lost & Found Show.
+- Этап 2: Last Sale → Service Tunnels → Broken Clock и False Alarm → Coaster Run → Lost & Found Show. **2026-11-26 собраны и установлены, ждут плейтеста:** Last Sale с котлом Boiler Jackpot (3 → 5 → 8, авария, удар) и Barrel Alley на трассе Barrel Bends V3 со счётом из таблицы выше. Остальное — не начато.
 - Этап 3: доска.
 - Плейтест после каждых 2–3 игр.
 - Workshop двумя волнами: десятка после этапа 1, новые игры и доска после этапов 2–3. Публикует пользователь.
