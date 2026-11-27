@@ -39,6 +39,8 @@ SWEEP_FROM = 0.55     # брусья начинаются у колонны (п�
 # до края диска r 7 было не долететь — центр был безопасен. 12 м/с за те же 0.4 с полёта — 4.8 м: с r 0.6–3.5
 # приземляешься на r 5.4–8.3, у края или уже за ним. Последствие удара метлой одинаково по всей длине бруса
 SWEEP_SPLIT, SWEEP_PUSH_IN = 3.5, 12.0
+# зона толчка по размеру бруса (0.35 × 0.55 м): прежняя 0.9 × 1.4 м ловила игрока, уже перепрыгнувшего брус (прыжок 0.98 м)
+SWEEP_ZONE_W, SWEEP_ZONE_H = 0.4, 0.6
 # колонна под током с фазы невесомости: каждые SHOCK_EVERY с отталкивает всех в радиусе SHOCK_R от оси. При
 # гравитации ×0.5 полёт 0.48 с, отлёт 3.4 м — с r 1.2 на r 4.6, под метлы. Стоять у колонны в финале нельзя
 SHOCK_R, SHOCK_EVERY, SHOCK_PUSH, SHOCK_LIFT = 1.9, 1.5, 7.0, 3.0
@@ -58,6 +60,9 @@ T_SWEEP_A, T_EDGE, T_SWEEP_C, T_GRAVITY = (t * SCHEDULE_K for t in (7.0, 18.0, 2
 LIVES = 2
 RETURN_POINT = (0.0, 3.5)   # x, z точки возврата на внутреннем диске (мир); пол под ней вращается
 RING_C = True               # вторая метла; снять, если на плейтесте первый вылетает раньше 15 с
+# лошадки ломаются после невесомости, иначе двое на сёдлах пережидают финал. Перед этим HORSE_WARN с краснеют и
+# скрипят. Шесты остаются: на них держится крыша
+HORSE_BREAK_AFTER, HORSE_WARN = 6.0, 1.5
 PUNCH_PUSH, PUNCH_LIFT = 7.0, 4.5   # м/с от удара: в полёте ~0.36 с при гравитации 25 — отлёт на 2–3 м
 # обломки сыплются с конструкции крыши: появляются прямо под ней (низ крыши — ROOF_H), а не над, иначе пролетали
 # бы сквозь твёрдую крышу (Mover коллизий не замечает)
@@ -188,6 +193,7 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
         # крыша твёрдая по форме конуса (Mesh): Box по габариту сделал бы плоский потолок и плоский верх
         carousel.add(obj("Roof", pos=(0, ROOF_H, 0), scale=(0.9, 0.7, 0.9), layer=LAYER_WORLD_WALL)
                      .prop(roof_obj.guid, collision=Collision.MESH, materials=[paint_mat.guid]))
+        horses = []
         for i in range(8):
             # между лучами кольцевого спавна (0°, 45°, …) и вне его радиуса, чтобы никто не появился в лошадке
             a = math.radians(22.5 + 45 * i)
@@ -196,10 +202,11 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
                          .prop(PROP_CUBE, collision=Collision.BOX, materials=[metal_mat.guid]))
             # лошадка ходит вверх-вниз по шесту; твёрдое только седло (Box Collider по верху туловища)
             model = headless_obj if i == 5 else horse_obj
-            carousel.add(obj(f"Horse_{i}", pos=(x, HORSE_LOW, z), rot=(0, -math.degrees(a), 0), layer=LAYER_WORLD_WALL)
+            horses.append(carousel.add(obj(f"Horse_{i}", pos=(x, HORSE_LOW, z), rot=(0, -math.degrees(a), 0),
+                                           layer=LAYER_WORLD_WALL)
                          .prop(model.guid, collision=Collision.NONE, materials=[paint_mat.guid])
                          .box_collider(center=(0, 0.95, 0), size=(0.6, 0.2, 1.3))
-                         .simple_animator(anim_move_along_line(0.4, (0, HORSE_RISE, 0)), time_offset=0.3 * i))
+                         .simple_animator(anim_move_along_line(0.4, (0, HORSE_RISE, 0)), time_offset=0.3 * i)))
 
         # --- метёлки. Низкие брусья (верх 0.55 м) перепрыгиваются. Брус без коллизии, толчок даёт триггер:
         # объект Sweeper_* стоит в центре, значит Towards Source направлено от оси наружу
@@ -213,7 +220,8 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
                 for part, z0, z1, push in (("Inner", SWEEP_FROM, SWEEP_SPLIT, SWEEP_PUSH_IN),
                                            ("Outer", SWEEP_SPLIT, DECK_R, SWEEP_PUSH)):
                     arm.add(obj(part).trigger(
-                        TriggerShape.BOX, size=(0.9, 1.4, z1 - z0), center=(0, 0.7, (z0 + z1) / 2),
+                        TriggerShape.BOX, size=(SWEEP_ZONE_W, SWEEP_ZONE_H, z1 - z0),
+                        center=(0, SWEEP_ZONE_H / 2, (z0 + z1) / 2),
                         on_enter=[act_change_velocity(push, VelocityDir.TOWARDS_SOURCE, Op.ADD),
                                   act_change_velocity(SWEEP_LIFT, VelocityDir.UP, Op.ADD),
                                   act_play_sound(sweep_wav.guid, 0.9, Targets.RECEIVER)]))
@@ -255,6 +263,15 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
                         act_show_message("Невесомость! Колонна под током! / Low gravity! The pole is live!", 2.5),
                         act_set_color((1.0, 0.2, 0.1, 1.0), targets=[column.transform_guid]),
                         act_set_active(ActiveState.ENABLED, [shock.transform_guid]))
+        # поломка — на Enable фазы, как у остальных. Лошадок выключаем, а не опускаем: их позицию каждый кадр задаёт Simple Animator
+        horse_ids = [h.transform_guid for h in horses]
+        p_horses = phase("HorsesBreak",
+                         act_set_color((1.0, 0.25, 0.15, 1.0), targets=horse_ids),
+                         act_play_sound(creak_wav.guid, 1.0, Targets.RECEIVER),
+                         act_show_message("Лошадки трещат! / The horses are cracking!", 1.5),
+                         act_wait(HORSE_WARN),
+                         *[act_spawn_effect(Effect.WOOD, Targets.ADVANCED, [g]) for g in horse_ids],
+                         act_set_active(ActiveState.DISABLED, horse_ids))
         # глобальную гравитацию игра возвращает только после мини-игры (SimpleModController.OnDestroy), между раундами
         # нет: второй раунд сам начинается с обычной
         start = ([act_set_gravity((0, -GRAVITY, 0)),
@@ -269,7 +286,9 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
             act_wait(T_SWEEP_C - T_EDGE),
             *([act_set_active(ActiveState.ENABLED, [p_sweep_c.transform_guid])] if RING_C else []),
             act_wait(T_GRAVITY - T_SWEEP_C),
-            act_set_active(ActiveState.ENABLED, [p_final.transform_guid]))))
+            act_set_active(ActiveState.ENABLED, [p_final.transform_guid]),
+            act_wait(HORSE_BREAK_AFTER),
+            act_set_active(ActiveState.ENABLED, [p_horses.transform_guid]))))
         return root
 
     rounds = [build_round(k) for k in range(1, ROUNDS + 1)]

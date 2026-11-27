@@ -1,5 +1,5 @@
 # План сцены: Death Carousel
-сцена: WorkshopMods/Death Carousel/Data/MainScene.scene
+сцена: MainScene.scene
 
 ## Метрики
 - Пол: 20.0 × 20.0 м по габаритам, площадь пола 312 м², высота пола 2.16; диагональ 28 м ≈ 4.7 с бега

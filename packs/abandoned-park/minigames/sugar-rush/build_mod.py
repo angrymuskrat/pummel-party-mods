@@ -31,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TENT_R = 17.0         # внутренняя грань стены шатра
 WALL_H = 6.5          # выше пика полёта ваты
 WALL_PANELS = 16
+ROOF_PANELS = 16      # полотнища купола: сплошной купол без просветов
 FLOOR_R = 17.6
 DAIS_H = 0.15         # throne_dais.obj: диск r 3, h 0.15, низ на y 0
 RING_R0, RING_R1, RING_H = 5.6, 6.2, 0.45   # бортик манежа: перепрыгивается (прыжок 0.98 м), боты идут через проходы
@@ -232,12 +233,13 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
     # --- верх шатра: рваные полотнища от кольца-короны (13 м) к стенам, гигантская вата крутится под куполом,
     # трапеция качается — всё без коллизии и без тени (полосы тени прятали бы игроков)
     top = mod.add(obj("TentTop"))
-    for k in range(8):
-        if k in (2, 5):   # двух полотнищ нет — купол порван
-            continue
-        deg = 45.0 * k + 22.5
+    # узкие полосы оставляли небо в просветах (сектор у стены ~13.6 м): полотнище шириной в сектор у стены. К короне они
+    # перекрываются — без коллизии и тени этого не видно
+    roof_w = 2 * (TENT_R + 0.3) * math.tan(math.pi / ROOF_PANELS) + 0.3
+    for k in range(ROOF_PANELS):
+        deg = 360.0 / ROOF_PANELS * k + 180.0 / ROOF_PANELS
         a0, a1 = polar(2.2, deg), polar(TENT_R + 0.3, deg)
-        slab(top, f"Canvas_{k}", (a0[0], 13.0, a0[1]), (a1[0], WALL_H + 0.1, a1[1]), 4.0 if k % 2 else 3.2, 0.06,
+        slab(top, f"Canvas_{k}", (a0[0], 13.0, a0[1]), (a1[0], WALL_H + 0.1, a1[1]), roof_w, 0.06,
              canvas_mat, layer=LAYER_DEFAULT, collision=Collision.NONE, shadow=Shadow.OFF)
     deco(top, "CrownRing", (0, 12.7, 0), roof_obj.guid, scale=(0.22, 0.25, 0.22), mat=paint_mat, shadow=Shadow.OFF)
     deco(top, "Rope", (0, 11.3, 0), PROP_CUBE, scale=(0.08, 2.8, 0.08), tint=(0.3, 0.25, 0.2, 1), shadow=Shadow.OFF)

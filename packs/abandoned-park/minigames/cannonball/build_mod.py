@@ -32,6 +32,7 @@ ROUND, ROUNDS, STAGE_TIME = 60.0, 1, 20.0
 DECK_FRONT, DECK_BACK, DECK_HALF = 0.0, -12.0, 15.0   # пирс: верх y 0, передний край над кислотой
 WATER_Y, RAFT_TOP = -1.0, -0.6
 PIVOT_Z = -2.5        # ось поворотного круга пушки
+TENT_WALL_R, TENT_WALL_PANELS = 9.0, 16   # стены шатров заднего плана: радиус под краем крыши ×масштаб
 MUZZLE = (0.0, 3.2, 2.7)   # куда ставит игрока Match Transform: чуть впереди дула, в локальных осях оси качания
 PAD = 3.2             # зона входа 3.2 × 3.2: бот останавливается в 1.5 м от узла-цели и должен уже стоять внутри
 # выстрел — вектор скорости в локальных осях зоны входа (Change Player Velocity: Set, Space Local, Receiver; Custom
@@ -319,6 +320,14 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
               .mover(MoverDir.CUSTOM, (0, 0, 0), 0.0, MoverAxis.Z, (0, 0, 1), 10.0))
     for k, (x, z, s) in enumerate(((-22, 45, 1.3), (21, 46, 1.1))):
         deco(backdrop, f"Tent_{k}", (x, 6.0 * s, z), roof_obj.guid, scale=(s, s * 1.4, s), mat=paint_mat)
+        # без стен крыша карусели висела в воздухе: кольцо полотнищ под её краем (радиус модели ~10 м, низ на y 0).
+        # Низ стен на −1.3, ниже кислоты (−1.0): передний край шатра выходит за берег
+        r, n = TENT_WALL_R * s, TENT_WALL_PANELS
+        w = 2 * r * math.tan(math.pi / n) + 0.2
+        for j in range(n):
+            ang = 2 * math.pi * j / n
+            deco(backdrop, f"TentWall_{k}_{j}", (x + r * math.cos(ang), 3.0 * s - 0.65, z + r * math.sin(ang)), PROP_CUBE,
+                 rot=(0, -math.degrees(ang), 0), scale=(0.15, 6.0 * s + 1.3, w), mat=rust_mat)
     for sx in (-1, 1):
         coaster = backdrop.add(obj(f"RuinedCoaster_{'W' if sx < 0 else 'E'}", pos=(sx * 30, -1.2, 0)))
         for i in range(7):

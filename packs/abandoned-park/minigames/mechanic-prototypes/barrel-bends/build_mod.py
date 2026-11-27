@@ -138,7 +138,10 @@ def build(destination=DEFAULT_OUTPUT, name=NAME, scoring=None, source=__file__):
                     on_enter=turn,one_use_per_player=True))
     x,z=CORNERS[-1]
     spawn(mod,(0,.4,0),4,line=True)
-    nav_line(mod,[(0,.18,0),*nav,(x,height+.18,z)],goal=True)
+    # бот останавливается примерно в 1.5 м до узла-цели и до зоны финиша (1 м) на самом узле не доходил. В Barrel Alley
+    # цель на 2.5 м за линией, ещё на площадке (полуширина 5.5); проба собирается как раньше
+    gx, gz = (x + directions[-1][0]*2.5, z + directions[-1][1]*2.5) if scoring else (x, z)
+    nav_line(mod,[(0,.18,0),*nav,(gx,height+.18,gz)],goal=True)
     if scoring:
         # балкон за финишем: пол вплотную к задней стене площадки, стены выше прыжка (2.6 > 1.62 м) — назад не спрыгнуть
         bz = z + HALF + .4 + 5
