@@ -89,9 +89,10 @@ def spin_chain(target_guid, ramp, duration):
 
 def build(name: str, workshop: str = WORKSHOP) -> str:
     rng = random.Random("death-carousel")
-    mod = Mod(name, description="Rusted Park: stay on the spinning carousel above the acid pond and push the others off. "
-                                "Last one standing wins. / Карусель смерти: держись на карусели над кислотным прудом и "
-                                "сталкивай остальных — побеждает последний.",
+    mod = Mod(name, description="Rusted Park: stay on the spinning carousel above the acid pond and push the others off. Two "
+                                "rounds, two lives in each: your first fall puts you back on the disc. Last one standing "
+                                "wins. / Карусель смерти: держись на карусели над кислотным прудом и сталкивай остальных. Два"
+                                " раунда, в каждом две жизни: после первого падения вернёшься на диск. Побеждает последний.",
               rounds=ROUNDS, round_duration=ROUND, end_conditions=EndCondition.TIMER | EndCondition.REMAINING_ALIVE,
               # места по выбыванию. Last Man Standing по коду — тоже очки: умерший k-м получает 10·k
               # (SimpleModPlayer, при смерти), дожившие до таймера — 10·(выбывших + 1) (SimpleModController.RoundEnded).

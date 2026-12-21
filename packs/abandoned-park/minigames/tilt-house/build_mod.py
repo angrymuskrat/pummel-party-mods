@@ -106,9 +106,10 @@ def schedule_times():
 
 def build(name: str, workshop: str = WORKSHOP) -> str:
     rng = random.Random("tilt-house")
-    mod = Mod(name, description="Rusted Park: the crooked funhouse tilts toward the red wall. Run uphill, dodge the holes "
-                                "and punch the others into the acid. Last one standing wins. / Кривой дом: дом кренится к "
-                                "красной стене — беги в гору, не съезжай в дыры и сталкивай остальных. Побеждает последний.",
+    mod = Mod(name, description="Rusted Park: the crooked funhouse tilts toward the wall that turns red. Run uphill, keep out"
+                                " of the holes and punch the others into the acid. Two lives each, last one standing wins. / "
+                                "Кривой дом: дом кренится к стене, которая краснеет. Беги в гору, не съезжай в дыры и "
+                                "сталкивай остальных в кислоту. У каждого две жизни, побеждает последний.",
               round_duration=ROUND, end_conditions=EndCondition.TIMER | EndCondition.REMAINING_ALIVE,
               placement=Placement.LAST_MAN_STANDING, min_players_alive=1,
               # удар толкает, а не убивает (схема Death Carousel): урон 0, отброс в weaponHitTrigger (m_hitType 1 = Melee)
