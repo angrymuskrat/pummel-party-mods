@@ -78,10 +78,10 @@ def target_box(scale):
 
 def build(name: str, workshop: str = WORKSHOP) -> str:
     rng = random.Random("mascot-range-v1")
-    mod = Mod(name, description="Rusted Park: a rusty shooting gallery over an acid moat. Shoot tin mascot heads on moving "
-                                "rails, pop-up mascots and the flying golden mascot. Hitting a rival shoves them. / "
-                                "Тир: стреляй по жестяным головам маскотов на ржавых дорожках, по всплывающим маскотам и "
-                                "летучему золотому. Попадание в соперника его толкает.",
+    mod = Mod(name, description="Rusted Park: a rusty shooting gallery over an acid moat. Near row 1 point, far row 2, pop-up"
+                                " mascots 3, the flying golden mascot 5. Hitting a rival shoves them. / Тир: стреляй по "
+                                "жестяным головам маскотов. Ближний ряд — 1 очко, дальний — 2, всплывающие маскоты — 3, "
+                                "летучий золотой — 5. Попадание в соперника его толкает.",
               rounds=1, round_duration=ROUND, end_conditions=EndCondition.TIMER, placement=Placement.MOST_POINTS,
               settings_overrides={"respawnEnabled": True, "respawnTime": RESPAWN, "respawnInvulnerableTime": 1.0,
                                   "canPunch": True, "useHealth": False, "punchDamage": 0, "punchStunsTarget": False,

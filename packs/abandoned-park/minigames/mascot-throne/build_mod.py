@@ -105,10 +105,11 @@ def schedule(rng):
 
 def build(name: str, workshop: str = WORKSHOP) -> str:
     rng = random.Random("mascot-throne-v3")
-    mod = Mod(name, description="Rusted Park: the crown hops between four thrones — an open stage, a tower, a walled "
-                                "gallery and an island in the acid. Stand in its ring to score every second, punch the "
-                                "others out. / Трон маскота: корона перелетает между четырьмя тронами — стой в её кольце, "
-                                "очко каждую секунду, выбивай остальных.",
+    mod = Mod(name, description="Rusted Park: the crown hops between four thrones. Stand in its ring to score every second; a"
+                                " punch only shoves, so push the others out. Near the end a second, red crown appears. / Трон"
+                                " маскота: корона перелетает между четырьмя тронами. Стой в её кольце — очко каждую секунду; "
+                                "удар только толкает, так что выталкивай остальных. Ближе к концу появляется вторая, красная "
+                                "корона.",
               round_duration=ROUND, end_conditions=EndCondition.TIMER, placement=Placement.MOST_POINTS,
               # удар только толкает (бэклог 2026-10-27; было 3 HP и смерть от трёх ударов): смерть стоила 10% раунда и
               # доставалась тому, кого лидер выбил из кольца, — снежный ком. Умирают теперь только в кислоте (остров,

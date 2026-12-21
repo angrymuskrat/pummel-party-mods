@@ -55,7 +55,10 @@ def build(destination=DEFAULT_OUTPUT):
     deck = json.loads((ASSETS/'arcade_deck.json').read_text())
     mod = Mod(NAME, round_duration=ROUND, placement=Placement.FINISH_ORDER,
         end_conditions=EndCondition.TIMER | EndCondition.FINISH,
-        description='Shoot the odd toy. Watch your numbered lane on the race board. / Стреляй в игрушку, отличающуюся от образца. На табло справа твоя дорожка подсвечена. Верно — разгон, ошибка — торможение.',
+        description="Shoot the toy that differs from the sample. Your lane is lit on the race board to the right:"
+                    " a right answer speeds your cart up, a wrong one brakes it. First cart to the finish wins. /"
+                    " Стреляй в игрушку, отличающуюся от образца. На табло справа твоя дорожка подсвечена: верно "
+                    "— разгон, ошибка — торможение. Побеждает тележка, первой дошедшая до финиша.",
         settings_overrides={'canPunch':False,'canJump':False,'respawnEnabled':False,'useHealth':False,
                             'showNameTags':False})
     mod.lighting_profile = str(ART/'lighting/overcast-day.json')

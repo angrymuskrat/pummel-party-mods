@@ -98,9 +98,11 @@ def beam_info(color, hum_guid=None):
 
 def build(name: str, workshop: str = WORKSHOP) -> str:
     rng = random.Random("searchlights")
-    mod = Mod(name, description="Rusted Park: hide from the sweeping searchlights in the shadows of the kiosks — the kiosks "
-                                "collapse one by one. Last one standing wins. / Прожекторы: прячься от лучей в тени киосков, "
-                                "киоски рушатся один за другим — побеждает последний.",
+    mod = Mod(name, description="Rusted Park: the searchlight beams kill at a touch. Hide in the shadow of a kiosk — but a "
+                                "kiosk you hide behind creaks, turns red and sinks in 3 seconds, so keep moving. Last one "
+                                "standing wins. / Прожекторы: луч убивает с одного касания. Прячься в тени киоска — но киоск,"
+                                " за которым стоят, скрипит, краснеет и через 3 секунды уходит под землю, так что перебегай. "
+                                "Побеждает последний.",
               round_duration=ROUND, end_conditions=EndCondition.TIMER | EndCondition.REMAINING_ALIVE,
               # места по выбыванию; дожившие до 60 с делят место (SimpleModController.RoundEnded)
               placement=Placement.LAST_MAN_STANDING, min_players_alive=1,

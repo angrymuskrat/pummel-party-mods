@@ -111,10 +111,11 @@ def raft_points():
 
 def build(name: str, workshop: str = WORKSHOP) -> str:
     rng = random.Random("cannonball-v1")
-    mod = Mod(name, description="Rusted Park: four swinging circus cannons by an acid lake. Jump into a barrel when it points "
-                                "at a raft, steer in the air, land in the bullseye. Three rounds, the rafts drift faster. / "
-                                "Человек-ядро: прыгни в качающуюся пушку, когда она смотрит на плот, подрули в полёте и "
-                                "попади в яблочко. Три раунда, плоты плывут всё быстрее.",
+    mod = Mod(name, description="Rusted Park: four swinging circus cannons by an acid lake. Jump into a barrel when it points"
+                                " at a raft, steer in the air, land in the bullseye. One 60-second round: the rafts stand "
+                                "still, then drift and shrink. / Человек-ядро: прыгни в качающуюся пушку, когда она смотрит "
+                                "на плот, подрули в полёте и попади в яблочко. Один раунд 60 секунд: плоты сначала стоят, "
+                                "потом плывут и уменьшаются.",
               rounds=ROUNDS, round_duration=ROUND, end_conditions=EndCondition.TIMER, placement=Placement.MOST_POINTS,
               # удар не ранит (punchDamage 0 — без здоровья иначе любой удар убивает), а толкает: отбор пушки и сбивание в полёте.
               # weaponHitTrigger, m_hitType 1 = Melee: Source — бьющий, Receiver — получивший (схема Mascot Throne)

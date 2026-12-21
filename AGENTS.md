@@ -65,6 +65,7 @@
 | Сборщик мини-игры | Собрать в отдельную папку, затем `python -B tools/pmscene.py roundtrip "<проект>/Data/MainScene.scene"`: `OK` значит, что сцена прочитана и записана в те же байты. Пример команды — `EDITING.md`, шаг 3; полный порядок с аудитом и групповыми проверками — скилл `pummel-party-build-check` |
 | Расстановка объектов | `plan_view.py` из `pummel-party-level-design`: план сверху, оба разреза, метрики |
 | `tools/pmgen.py`, `tools/pmscene.py` | `python -B -m unittest discover -s tools -p "test_*.py"` плюс сборка затронутых игр |
+| Готовность к публикации | `python -B tools/validate_mod.py "<проект или папка>"`: `ERROR` — то, что в редакторе отключает кнопку публикации. Проверку опоры под спавнами и граф доски скрипт не выполняет и пишет `UNCHECKED` |
 | `DESIGN.md`, вики, правила | Сверка по «Документация равна коду» |
 
 Mod Validator, игровая и сетевая проверка идут в редакторе и в игре; их порядок — [`packs/abandoned-park/PLAYTEST.md`](packs/abandoned-park/PLAYTEST.md). Без запроса агент игру не запускает, поэтому в отчёте эти пункты значатся непроверенными. В отчёте назвать, что проверено и что нет.
@@ -79,6 +80,8 @@ tools/pmscene.py           # парсер и сериализатор MainScene.
 tools/pmgen.py             # генератор модов: сцена, префабы, ассеты с .pmeta, материалы, ModSettings
 tools/test_appearance.py   # регрессия pmgen: сохранение при пересборке, поправка OBJ по X
 tools/audit_playtest.py    # структурный аудит установленных проектов Rusted Park, только чтение; отсутствующие в папке — SKIP
+tools/validate_mod.py      # офлайн Mod Validator: правила игры по файлам проекта, только чтение; что не перенесено — UNCHECKED
+tools/test_validate_mod.py # регрессия validate_mod: правила спавнов, настроек и превью
 wiki/                      # заметки о прототипах вне паков
 mods/<name>/               # только для BepInEx-плагинов (пока нет)
 ```

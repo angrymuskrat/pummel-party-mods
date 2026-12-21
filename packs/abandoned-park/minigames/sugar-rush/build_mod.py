@@ -65,9 +65,11 @@ def polar(r, deg):
 
 def build(name: str, workshop: str = WORKSHOP) -> str:
     rng = random.Random("sugar-rush")
-    mod = Mod(name, description="Rusted Park: one cotton candy, everyone wants it. Hold it to score every second, punch "
-                                "the holder to knock it loose. / Сахарная лихорадка: держи вату — очко в секунду; ударь "
-                                "того, у кого вата, и она вылетит из рук.",
+    mod = Mod(name, description="Rusted Park: one cotton candy, everyone wants it. Hold it to score every second, punch the "
+                                "holder to knock it loose. Later a sticky blue one appears by the wall: 2 points a second, "
+                                "but you run much slower. / Сахарная лихорадка: держи вату — очко в секунду; ударь того, у "
+                                "кого вата, и она вылетит из рук. Позже у края появляется липкая голубая: 2 очка в секунду, "
+                                "но бежишь заметно медленнее.",
               round_duration=ROUND, end_conditions=EndCondition.TIMER, placement=Placement.MOST_POINTS,
               # удар не ранит и не убивает (useHealth выкл., урон 0 — SimpleModPlayer: MaxHealth 1, ChangeHealth −0),
               # но оглушает. Отбор — в weaponHitTrigger: Drop Minigame Item на получившем удар (Receiver). m_hitType 1 =

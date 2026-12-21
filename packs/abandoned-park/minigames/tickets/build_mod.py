@@ -72,7 +72,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def build(name: str, workshop: str = WORKSHOP) -> str:
     rng = random.Random("ticket-rush")
     rng2 = random.Random("ticket-rush-space")  # для объектов из раздела «Пространство», чтобы не сдвигать прежнюю раскладку
-    mod = Mod(name, description="Rusted Park: collect tickets in the ruined fairground. / Билетики: собери больше всех билетов.",
+    mod = Mod(name, description="Rusted Park: grab the most tickets in 60 seconds — some are up on the roofs. Halfway "
+                                "through, a golden ticket worth 3 lands on the carousel roof. Knock a rival out for +1: they "
+                                "lose a quarter of their tickets. / Билетики: собери больше всех билетов за 60 секунд — часть"
+                                " лежит на крышах. В середине раунда на крыше карусели появляется золотой билет за 3. Нокаут "
+                                "соперника даёт +1, а он теряет четверть билетов.",
               round_duration=60, end_conditions=EndCondition.TIMER, placement=Placement.MOST_POINTS,
               settings_overrides={"respawnEnabled": True, "respawnTime": 3.0, "respawnInvulnerableTime": 2.0,
                                   "canPunch": True, "useHealth": True, "health": HEALTH, "punchDamage": 1, "showHealthBar": True},
