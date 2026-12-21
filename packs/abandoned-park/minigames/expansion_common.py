@@ -8,6 +8,7 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from reserve_common import ROOT, WORKSHOP, cube, scenery, RUST, RED, YELLOW, TEAL
+import park_style
 sys.path.insert(0,str(ROOT/'tools'))
 from pmgen import *
 sys.path.insert(0,str(ROOT/'packs/abandoned-park/assets/expansion'))
@@ -219,6 +220,7 @@ def build_boiler(name,here,workshop=WORKSHOP):
 def finish_expansion(mod,here,workshop,manifest,output_dir=None):
     out=Path(output_dir) if output_dir else Path(here).resolve().parent
     out.mkdir(parents=True,exist_ok=True)
+    park_style.dress(mod,Path(here).resolve().parent.name)
     mod.add(obj('Read before playtest').note('Prototype: verify random prefab selector, answer lock, deferred scoring and private camera in multiplayer. Bots do not solve puzzles.'))
     path=mod.write(workshop)
     render_layout(path,out)

@@ -9,10 +9,10 @@
 - Связность: из стартовых спавнов пешком достижимо 66% проходимой площади (без прыжков и jump pad)
 - Самая большая пустая площадка: круг радиусом 6.2 м с центром (-40.1, -26.6) — 1.0 с бега от края до центра
 - Самый длинный прямой пробег без помех (игрок радиусом 0.4 м): 20 м вдоль X (z=-32.4), 22 м вдоль Z (x=-45.9) — 3.8 с бега
-- Плотность на 100 м² пола: препятствия 0.5, декор 1.6, точки интереса 0.5 (всего: 28 / 96 / 32); ограждение по краю: 12; объектов задника вне пола: 41
+- Плотность на 100 м² пола: препятствия 0.5, декор 1.6, точки интереса 0.5 (всего: 28 / 96 / 32); ограждение по краю: 12; объектов задника вне пола: 71
 - Спавн → 3 ближайшие цели на полу (спавнеры и предметы; если их нет — точки интереса), путь пешком: от 4.3 до 4.3 м, разброс ×1.00 — честно (порог ×1.5); по спавнам: (-36, -23) 4.3, (-12, -23) 4.3, (12, -23) 4.3, (36, -23) 4.3, (-36, 17) 4.3, (-12, 17) 4.3, (12, 17) 4.3, (36, 17) 4.3
-- Ориентиры (самые высокие): SignB 12.5 м в (-56, 40) вне пола; SignA 10.2 м в (-56, 40) вне пола; PrivacyWall 10.0 м в (-46, -28); PrivacyWall 10.0 м в (-26, -28); BackWall 10.0 м в (-36, -46); AnswerLockPartition 10.0 м в (-36, -33)
-- Движется (33): ShapePivot ×32 — Rotate Around Axis 0.125/с; WindSign — вращение 24°/с
+- Ориентиры (самые высокие): Dome 32.2 м в (-0, 63) вне пола; StageHouse 25.3 м в (-0, 63) вне пола; Pediment 23.0 м в (0, 58) вне пола; WheelRotor 20.0 м в (87, 21) вне пола; TankCap 19.1 м в (-81, 19) вне пола; Column 18.4 м в (-10, 58) вне пола
+- Движется (33): ShapePivot ×32 — Rotate Around Axis 0.125/с; WheelRotor — вращение 5°/с
 - Сетка ботов: нет (боты бегут к цели по прямой)
 - Пустые клетки 4×4 м (ни препятствия, ни декора, ни интереса): 128 из 378 (34%)
 
@@ -27,7 +27,7 @@ ooooo ooooo ooooo oooooo
 o.d.. o.d.. o.d.. o.d..o
 o.d.. o.d.. o.d.. o.d..o
 ooooo ooooo ooooo oooooo
-
+                        
 ooooo ooooo ooooo oooooo
 oddd. oddd. oddd. oddd.o
 o***. o***. o***. o***.o
@@ -41,34 +41,34 @@ ooooo ooooo ooooo oooooo
 
 ## Легенда номеров на plan.png
 ```
-  1 Backdrop/Hill_-1_0_-58  [decor] (-58.0, -2.0, -57.5) 11.6×11.7 м, h -2.0..6.0
-  2 Backdrop/Hill_-1_0_-58.0  [decor] (-58.0, -2.0, -57.5) 11.6×11.7 м, h -2.0..6.0
-  3 Backdrop/Hill_-1_1_-38.66666666666667  [decor] (-38.7, -2.0, -57.5) 11.6×11.7 м, h -2.0..6.0
-  4 Backdrop/Hill_-1_1_-58  [decor] (-58.0, -2.0, -40.8) 11.6×11.7 м, h -2.0..6.0
-  5 Backdrop/Hill_-1_2_-19.333333333333336  [decor] (-19.3, -2.0, -57.5) 11.6×11.7 м, h -2.0..6.0
-  6 Backdrop/Hill_-1_2_-58  [decor] (-58.0, -2.0, -24.2) 11.6×11.7 м, h -2.0..6.0
-  7 Backdrop/Hill_-1_3_-58  [decor] (-58.0, -2.0, -7.5) 11.6×11.7 м, h -2.0..6.0
-  8 Backdrop/Hill_-1_3_0.0  [decor] (0.0, -2.0, -57.5) 11.6×11.7 м, h -2.0..6.0
-  9 Backdrop/Hill_-1_4_-58  [decor] (-58.0, -2.0, 9.2) 11.6×11.7 м, h -2.0..6.0
- 10 Backdrop/Hill_-1_4_19.33333333333333  [decor] (19.3, -2.0, -57.5) 11.6×11.7 м, h -2.0..6.0
- 11 Backdrop/Hill_-1_5_-58  [decor] (-58.0, -2.0, 25.8) 11.6×11.7 м, h -2.0..6.0
- 12 Backdrop/Hill_-1_5_38.66666666666667  [decor] (38.7, -2.0, -57.5) 11.6×11.7 м, h -2.0..6.0
- 13 Backdrop/Hill_-1_6_-58  [decor] (-58.0, -2.0, 42.5) 11.6×11.7 м, h -2.0..6.0
- 14 Backdrop/Hill_-1_6_58.0  [decor] (58.0, -2.0, -57.5) 11.6×11.7 м, h -2.0..6.0
- 15 Backdrop/Hill_1_0_-58.0  [decor] (-58.0, -2.0, 42.5) 11.6×11.7 м, h -2.0..6.0
- 16 Backdrop/Hill_1_0_58  [decor] (58.0, -2.0, -57.5) 11.6×11.7 м, h -2.0..6.0
- 17 Backdrop/Hill_1_1_-38.66666666666667  [decor] (-38.7, -2.0, 42.5) 11.6×11.7 м, h -2.0..6.0
- 18 Backdrop/Hill_1_1_58  [decor] (58.0, -2.0, -40.8) 11.6×11.7 м, h -2.0..6.0
- 19 Backdrop/Hill_1_2_-19.333333333333336  [decor] (-19.3, -2.0, 42.5) 11.6×11.7 м, h -2.0..6.0
- 20 Backdrop/Hill_1_2_58  [decor] (58.0, -2.0, -24.2) 11.6×11.7 м, h -2.0..6.0
- 21 Backdrop/Hill_1_3_0.0  [decor] (0.0, -2.0, 42.5) 11.6×11.7 м, h -2.0..6.0
- 22 Backdrop/Hill_1_3_58  [decor] (58.0, -2.0, -7.5) 11.6×11.7 м, h -2.0..6.0
- 23 Backdrop/Hill_1_4_19.33333333333333  [decor] (19.3, -2.0, 42.5) 11.6×11.7 м, h -2.0..6.0
- 24 Backdrop/Hill_1_4_58  [decor] (58.0, -2.0, 9.2) 11.6×11.7 м, h -2.0..6.0
- 25 Backdrop/Hill_1_5_38.66666666666667  [decor] (38.7, -2.0, 42.5) 11.6×11.7 м, h -2.0..6.0
- 26 Backdrop/Hill_1_5_58  [decor] (58.0, -2.0, 25.8) 11.6×11.7 м, h -2.0..6.0
- 27 Backdrop/Hill_1_6_58  [decor] (58.0, -2.0, 42.5) 11.6×11.7 м, h -2.0..6.0
- 28 Backdrop/Hill_1_6_58.0  [decor] (58.0, -2.0, 42.5) 11.6×11.7 м, h -2.0..6.0
+  1 Backdrop/Hill_-1_0_-58  [decor] (-58.0, -1.0, -57.5) 19.4×19.6 м, h -1.0..1.3
+  2 Backdrop/Hill_-1_0_-58.0  [decor] (-58.0, -1.0, -57.5) 19.6×19.4 м, h -1.0..1.6
+  3 Backdrop/Hill_-1_1_-38.66666666666667  [decor] (-38.7, -1.0, -57.5) 19.6×19.0 м, h -1.0..1.7
+  4 Backdrop/Hill_-1_1_-58  [decor] (-58.0, -1.0, -40.8) 19.8×19.5 м, h -1.0..1.7
+  5 Backdrop/Hill_-1_2_-19.333333333333336  [decor] (-19.3, -1.0, -57.5) 19.7×19.8 м, h -1.0..1.3
+  6 Backdrop/Hill_-1_2_-58  [decor] (-58.0, -1.0, -24.2) 19.4×19.6 м, h -1.0..1.2
+  7 Backdrop/Hill_-1_3_-58  [decor] (-58.0, -1.0, -7.5) 20.1×19.6 м, h -1.0..1.3
+  8 Backdrop/Hill_-1_3_0.0  [decor] (0.0, -1.0, -57.5) 19.6×20.1 м, h -1.0..1.0
+  9 Backdrop/Hill_-1_4_-58  [decor] (-58.0, -1.0, 9.2) 19.1×19.6 м, h -1.0..1.0
+ 10 Backdrop/Hill_-1_4_19.33333333333333  [decor] (19.3, -1.0, -57.5) 19.5×19.6 м, h -1.0..1.5
+ 11 Backdrop/Hill_-1_5_-58  [decor] (-58.0, -1.0, 25.8) 19.6×19.4 м, h -1.0..1.6
+ 12 Backdrop/Hill_-1_5_38.66666666666667  [decor] (38.7, -1.0, -57.5) 19.4×19.6 м, h -1.0..1.4
+ 13 Backdrop/Hill_-1_6_-58  [decor] (-58.0, -1.0, 42.5) 19.0×19.6 м, h -1.0..1.2
+ 14 Backdrop/Hill_-1_6_58.0  [decor] (58.0, -1.0, -57.5) 19.6×20.1 м, h -1.0..1.2
+ 15 Backdrop/Hill_1_0_-58.0  [decor] (-58.0, -1.0, 42.5) 19.6×19.1 м, h -1.0..1.3
+ 16 Backdrop/Hill_1_0_58  [decor] (58.0, -1.0, -57.5) 19.7×19.7 м, h -1.0..1.6
+ 17 Backdrop/Hill_1_1_-38.66666666666667  [decor] (-38.7, -1.0, 42.5) 19.5×19.3 м, h -1.0..1.0
+ 18 Backdrop/Hill_1_1_58  [decor] (58.0, -1.0, -40.8) 19.6×19.6 м, h -1.0..1.4
+ 19 Backdrop/Hill_1_2_-19.333333333333336  [decor] (-19.3, -1.0, 42.5) 19.9×19.4 м, h -1.0..1.2
+ 20 Backdrop/Hill_1_2_58  [decor] (58.0, -1.0, -24.2) 19.6×19.7 м, h -1.0..1.3
+ 21 Backdrop/Hill_1_3_0.0  [decor] (0.0, -1.0, 42.5) 19.7×19.5 м, h -1.0..1.2
+ 22 Backdrop/Hill_1_3_58  [decor] (58.0, -1.0, -7.5) 19.6×19.0 м, h -1.0..1.5
+ 23 Backdrop/Hill_1_4_19.33333333333333  [decor] (19.3, -1.0, 42.5) 19.8×19.7 м, h -1.0..1.0
+ 24 Backdrop/Hill_1_4_58  [decor] (58.0, -1.0, 9.2) 19.6×19.4 м, h -1.0..1.6
+ 25 Backdrop/Hill_1_5_38.66666666666667  [decor] (38.7, -1.0, 42.5) 19.7×19.8 м, h -1.0..1.3
+ 26 Backdrop/Hill_1_5_58  [decor] (58.0, -1.0, 25.8) 19.4×19.6 м, h -1.0..1.5
+ 27 Backdrop/Hill_1_6_58  [decor] (58.0, -1.0, 42.5) 19.9×19.4 м, h -1.0..1.6
+ 28 Backdrop/Hill_1_6_58.0  [decor] (58.0, -1.0, 42.5) 19.7×19.5 м, h -1.0..1.6
  29 Booth_0/AnswerLockPartition  [wall] (-36.0, 5.0, -33.0) 21.0×0.4 м, h 0.0..10.0
  30 Booth_0/BackWall  [wall] (-36.0, 5.0, -45.5) 21.0×0.4 м, h 0.0..10.0
  31 Booth_0/PrivacyWall  [wall] (-46.5, 5.0, -27.5) 0.4×36.0 м, h 0.0..10.0
@@ -133,122 +133,135 @@ ooooo ooooo ooooo oooooo
  90 Booth_7/StageTrim  [decor] (36.0, 0.0, 23.0) 20.0×0.2 м, h 0.0..0.1
  91 Booth_7/WaitMark  [decor] (36.0, 0.0, 2.0) 18.0×1.0 м, h 0.0..0.1
  92 Booth_7/WaitingNotice  [decor] (36.0, 2.0, 6.0) 8.0×0.0 м, h 1.0..3.0
- 93 SignalTower/Mast  [decor] (-56.0, 5.0, 40.5) 1.0×1.0 м, h 0.0..10.0
- 94 SignalTower/WindSign  [mover] (-56.0, 10.0, 40.5)
- 95 SignalTower/WindSign/SignA  [decor] (-56.0, 10.0, 40.5) 5.0×0.3 м, h 9.8..10.2
- 96 SignalTower/WindSign/SignB  [decor] (-56.0, 10.0, 40.5) 0.4×0.3 м, h 7.5..12.5
- 97 Spawn_0  [spawn] (-36.0, 1.0, -23.0)
- 98 Spawn_1  [spawn] (-12.0, 1.0, -23.0)
- 99 Spawn_2  [spawn] (12.0, 1.0, -23.0)
-100 Spawn_3  [spawn] (36.0, 1.0, -23.0)
-101 Spawn_4  [spawn] (-36.0, 1.0, 17.0)
-102 Spawn_5  [spawn] (-12.0, 1.0, 17.0)
-103 Spawn_6  [spawn] (12.0, 1.0, 17.0)
-104 Spawn_7  [spawn] (36.0, 1.0, 17.0)
-105 Trial_0/Variant_0/AnswerGates/Answer_0_0  [velocity] (-40.5, 1.0, -20.0)
-106 Trial_0/Variant_0/AnswerGates/Answer_0_1  [velocity] (-37.5, 1.0, -20.0)
-107 Trial_0/Variant_0/AnswerGates/Answer_0_2  [velocity] (-34.5, 1.0, -20.0)
-108 Trial_0/Variant_0/AnswerGates/Answer_0_3  [velocity] (-31.5, 1.0, -20.0)
-109 Trial_0/Variant_0/AnswerGates/Answer_1_0  [velocity] (-16.5, 1.0, -20.0)
-110 Trial_0/Variant_0/AnswerGates/Answer_1_1  [velocity] (-13.5, 1.0, -20.0)
-111 Trial_0/Variant_0/AnswerGates/Answer_1_2  [velocity] (-10.5, 1.0, -20.0)
-112 Trial_0/Variant_0/AnswerGates/Answer_1_3  [velocity] (-7.5, 1.0, -20.0)
-113 Trial_0/Variant_0/AnswerGates/Answer_2_0  [velocity] (7.5, 1.0, -20.0)
-114 Trial_0/Variant_0/AnswerGates/Answer_2_1  [velocity] (10.5, 1.0, -20.0)
-115 Trial_0/Variant_0/AnswerGates/Answer_2_2  [velocity] (13.5, 1.0, -20.0)
-116 Trial_0/Variant_0/AnswerGates/Answer_2_3  [velocity] (16.5, 1.0, -20.0)
-117 Trial_0/Variant_0/AnswerGates/Answer_3_0  [velocity] (31.5, 1.0, -20.0)
-118 Trial_0/Variant_0/AnswerGates/Answer_3_1  [velocity] (34.5, 1.0, -20.0)
-119 Trial_0/Variant_0/AnswerGates/Answer_3_2  [velocity] (37.5, 1.0, -20.0)
-120 Trial_0/Variant_0/AnswerGates/Answer_3_3  [velocity] (40.5, 1.0, -20.0)
-121 Trial_0/Variant_0/AnswerGates/Answer_4_0  [velocity] (-40.5, 1.0, 20.0)
-122 Trial_0/Variant_0/AnswerGates/Answer_4_1  [velocity] (-37.5, 1.0, 20.0)
-123 Trial_0/Variant_0/AnswerGates/Answer_4_2  [velocity] (-34.5, 1.0, 20.0)
-124 Trial_0/Variant_0/AnswerGates/Answer_4_3  [velocity] (-31.5, 1.0, 20.0)
-125 Trial_0/Variant_0/AnswerGates/Answer_5_0  [velocity] (-16.5, 1.0, 20.0)
-126 Trial_0/Variant_0/AnswerGates/Answer_5_1  [velocity] (-13.5, 1.0, 20.0)
-127 Trial_0/Variant_0/AnswerGates/Answer_5_2  [velocity] (-10.5, 1.0, 20.0)
-128 Trial_0/Variant_0/AnswerGates/Answer_5_3  [velocity] (-7.5, 1.0, 20.0)
-129 Trial_0/Variant_0/AnswerGates/Answer_6_0  [velocity] (7.5, 1.0, 20.0)
-130 Trial_0/Variant_0/AnswerGates/Answer_6_1  [velocity] (10.5, 1.0, 20.0)
-131 Trial_0/Variant_0/AnswerGates/Answer_6_2  [velocity] (13.5, 1.0, 20.0)
-132 Trial_0/Variant_0/AnswerGates/Answer_6_3  [velocity] (16.5, 1.0, 20.0)
-133 Trial_0/Variant_0/AnswerGates/Answer_7_0  [velocity] (31.5, 1.0, 20.0)
-134 Trial_0/Variant_0/AnswerGates/Answer_7_1  [velocity] (34.5, 1.0, 20.0)
-135 Trial_0/Variant_0/AnswerGates/Answer_7_2  [velocity] (37.5, 1.0, 20.0)
-136 Trial_0/Variant_0/AnswerGates/Answer_7_3  [velocity] (40.5, 1.0, 20.0)
-137 Trial_0/Variant_0/Display_0/Question/QuestionCard  [decor] (-36.0, 6.6, -14.0) 10.0×0.0 м, h 4.1..9.1
-138 Trial_0/Variant_0/Display_0/Question/ShapePivot_0  [animator] (-40.5, 1.5, -16.0)
-139 Trial_0/Variant_0/Display_0/Question/ShapePivot_1  [animator] (-37.5, 1.5, -16.0)
-140 Trial_0/Variant_0/Display_0/Question/ShapePivot_2  [animator] (-34.5, 1.5, -16.0)
-141 Trial_0/Variant_0/Display_0/Question/ShapePivot_3  [animator] (-31.5, 1.5, -16.0)
-142 Trial_0/Variant_0/Display_0/Question/ShapePivot_0/Shape  [decor] (-41.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-143 Trial_0/Variant_0/Display_0/Question/ShapePivot_1/Shape  [decor] (-38.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-144 Trial_0/Variant_0/Display_0/Question/ShapePivot_2/Shape  [decor] (-35.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-145 Trial_0/Variant_0/Display_0/Question/ShapePivot_3/Shape  [decor] (-32.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-146 Trial_0/Variant_0/Display_1/Question/QuestionCard  [decor] (-12.0, 6.6, -14.0) 10.0×0.0 м, h 4.1..9.1
-147 Trial_0/Variant_0/Display_1/Question/ShapePivot_0  [animator] (-16.5, 1.5, -16.0)
-148 Trial_0/Variant_0/Display_1/Question/ShapePivot_1  [animator] (-13.5, 1.5, -16.0)
-149 Trial_0/Variant_0/Display_1/Question/ShapePivot_2  [animator] (-10.5, 1.5, -16.0)
-150 Trial_0/Variant_0/Display_1/Question/ShapePivot_3  [animator] (-7.5, 1.5, -16.0)
-151 Trial_0/Variant_0/Display_1/Question/ShapePivot_0/Shape  [decor] (-17.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-152 Trial_0/Variant_0/Display_1/Question/ShapePivot_1/Shape  [decor] (-14.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-153 Trial_0/Variant_0/Display_1/Question/ShapePivot_2/Shape  [decor] (-11.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-154 Trial_0/Variant_0/Display_1/Question/ShapePivot_3/Shape  [decor] (-8.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-155 Trial_0/Variant_0/Display_2/Question/QuestionCard  [decor] (12.0, 6.6, -14.0) 10.0×0.0 м, h 4.1..9.1
-156 Trial_0/Variant_0/Display_2/Question/ShapePivot_0  [animator] (7.5, 1.5, -16.0)
-157 Trial_0/Variant_0/Display_2/Question/ShapePivot_1  [animator] (10.5, 1.5, -16.0)
-158 Trial_0/Variant_0/Display_2/Question/ShapePivot_2  [animator] (13.5, 1.5, -16.0)
-159 Trial_0/Variant_0/Display_2/Question/ShapePivot_3  [animator] (16.5, 1.5, -16.0)
-160 Trial_0/Variant_0/Display_2/Question/ShapePivot_0/Shape  [decor] (6.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-161 Trial_0/Variant_0/Display_2/Question/ShapePivot_1/Shape  [decor] (9.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-162 Trial_0/Variant_0/Display_2/Question/ShapePivot_2/Shape  [decor] (12.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-163 Trial_0/Variant_0/Display_2/Question/ShapePivot_3/Shape  [decor] (15.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-164 Trial_0/Variant_0/Display_3/Question/QuestionCard  [decor] (36.0, 6.6, -14.0) 10.0×0.0 м, h 4.1..9.1
-165 Trial_0/Variant_0/Display_3/Question/ShapePivot_0  [animator] (31.5, 1.5, -16.0)
-166 Trial_0/Variant_0/Display_3/Question/ShapePivot_1  [animator] (34.5, 1.5, -16.0)
-167 Trial_0/Variant_0/Display_3/Question/ShapePivot_2  [animator] (37.5, 1.5, -16.0)
-168 Trial_0/Variant_0/Display_3/Question/ShapePivot_3  [animator] (40.5, 1.5, -16.0)
-169 Trial_0/Variant_0/Display_3/Question/ShapePivot_0/Shape  [decor] (30.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-170 Trial_0/Variant_0/Display_3/Question/ShapePivot_1/Shape  [decor] (33.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-171 Trial_0/Variant_0/Display_3/Question/ShapePivot_2/Shape  [decor] (36.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-172 Trial_0/Variant_0/Display_3/Question/ShapePivot_3/Shape  [decor] (39.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
-173 Trial_0/Variant_0/Display_4/Question/QuestionCard  [decor] (-36.0, 6.6, 26.0) 10.0×0.0 м, h 4.1..9.1
-174 Trial_0/Variant_0/Display_4/Question/ShapePivot_0  [animator] (-40.5, 1.5, 24.0)
-175 Trial_0/Variant_0/Display_4/Question/ShapePivot_1  [animator] (-37.5, 1.5, 24.0)
-176 Trial_0/Variant_0/Display_4/Question/ShapePivot_2  [animator] (-34.5, 1.5, 24.0)
-177 Trial_0/Variant_0/Display_4/Question/ShapePivot_3  [animator] (-31.5, 1.5, 24.0)
-178 Trial_0/Variant_0/Display_4/Question/ShapePivot_0/Shape  [decor] (-41.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-179 Trial_0/Variant_0/Display_4/Question/ShapePivot_1/Shape  [decor] (-38.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-180 Trial_0/Variant_0/Display_4/Question/ShapePivot_2/Shape  [decor] (-35.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-181 Trial_0/Variant_0/Display_4/Question/ShapePivot_3/Shape  [decor] (-32.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-182 Trial_0/Variant_0/Display_5/Question/QuestionCard  [decor] (-12.0, 6.6, 26.0) 10.0×0.0 м, h 4.1..9.1
-183 Trial_0/Variant_0/Display_5/Question/ShapePivot_0  [animator] (-16.5, 1.5, 24.0)
-184 Trial_0/Variant_0/Display_5/Question/ShapePivot_1  [animator] (-13.5, 1.5, 24.0)
-185 Trial_0/Variant_0/Display_5/Question/ShapePivot_2  [animator] (-10.5, 1.5, 24.0)
-186 Trial_0/Variant_0/Display_5/Question/ShapePivot_3  [animator] (-7.5, 1.5, 24.0)
-187 Trial_0/Variant_0/Display_5/Question/ShapePivot_0/Shape  [decor] (-17.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-188 Trial_0/Variant_0/Display_5/Question/ShapePivot_1/Shape  [decor] (-14.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-189 Trial_0/Variant_0/Display_5/Question/ShapePivot_2/Shape  [decor] (-11.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-190 Trial_0/Variant_0/Display_5/Question/ShapePivot_3/Shape  [decor] (-8.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-191 Trial_0/Variant_0/Display_6/Question/QuestionCard  [decor] (12.0, 6.6, 26.0) 10.0×0.0 м, h 4.1..9.1
-192 Trial_0/Variant_0/Display_6/Question/ShapePivot_0  [animator] (7.5, 1.5, 24.0)
-193 Trial_0/Variant_0/Display_6/Question/ShapePivot_1  [animator] (10.5, 1.5, 24.0)
-194 Trial_0/Variant_0/Display_6/Question/ShapePivot_2  [animator] (13.5, 1.5, 24.0)
-195 Trial_0/Variant_0/Display_6/Question/ShapePivot_3  [animator] (16.5, 1.5, 24.0)
-196 Trial_0/Variant_0/Display_6/Question/ShapePivot_0/Shape  [decor] (6.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-197 Trial_0/Variant_0/Display_6/Question/ShapePivot_1/Shape  [decor] (9.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-198 Trial_0/Variant_0/Display_6/Question/ShapePivot_2/Shape  [decor] (12.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-199 Trial_0/Variant_0/Display_6/Question/ShapePivot_3/Shape  [decor] (15.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-200 Trial_0/Variant_0/Display_7/Question/QuestionCard  [decor] (36.0, 6.6, 26.0) 10.0×0.0 м, h 4.1..9.1
-201 Trial_0/Variant_0/Display_7/Question/ShapePivot_0  [animator] (31.5, 1.5, 24.0)
-202 Trial_0/Variant_0/Display_7/Question/ShapePivot_1  [animator] (34.5, 1.5, 24.0)
-203 Trial_0/Variant_0/Display_7/Question/ShapePivot_2  [animator] (37.5, 1.5, 24.0)
-204 Trial_0/Variant_0/Display_7/Question/ShapePivot_3  [animator] (40.5, 1.5, 24.0)
-205 Trial_0/Variant_0/Display_7/Question/ShapePivot_0/Shape  [decor] (30.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-206 Trial_0/Variant_0/Display_7/Question/ShapePivot_1/Shape  [decor] (33.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-207 Trial_0/Variant_0/Display_7/Question/ShapePivot_2/Shape  [decor] (36.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
-208 Trial_0/Variant_0/Display_7/Question/ShapePivot_3/Shape  [decor] (39.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+ 93 ParkSkyline/Skyline_big_top/TentFlag  [decor] (46.8, 17.5, -85.1) 2.0×1.3 м, h 16.9..18.2
+ 94 ParkSkyline/Skyline_big_top/TentPole  [decor] (47.9, 16.0, -84.4) 0.6×0.6 м, h 13.9..18.2
+ 95 ParkSkyline/Skyline_big_top/TentRoof  [decor] (47.9, 7.5, -84.4) 22.9×22.9 м, h 7.5..15.0
+ 96 ParkSkyline/Skyline_drop_tower/Cap  [decor] (-40.2, 16.6, -88.1) 2.5×2.6 м, h 16.6..18.1
+ 97 ParkSkyline/Skyline_drop_tower/Mast  [decor] (-40.2, 8.3, -88.1) 1.3×1.3 м, h 0.0..16.6
+ 98 ParkSkyline/Skyline_drop_tower/Ring  [decor] (-40.2, 5.3, -88.1) 4.0×4.0 м, h 5.0..5.7
+ 99 ParkSkyline/Skyline_water_tower/Tank  [decor] (-81.0, 14.9, 19.1) 8.8×8.8 м, h 12.3..17.5
+100 ParkSkyline/Skyline_water_tower/TankCap  [decor] (-81.0, 17.0, 19.1) 6.9×6.8 м, h 17.0..19.1
+101 ParkSkyline/Skyline_wheel/WheelRotor  [decor, mover] (86.9, 10.8, 20.8) 7.2×17.9 м, h 1.0..20.0
+102 ParkSkyline/Skyline_wheel/WheelStand  [decor] (86.9, 10.8, 20.8) 6.0×10.5 м, h -0.0..11.1
+103 ParkSkyline/ThemeAttraction/Column  [decor] (-10.4, 9.2, 57.6) 2.3×2.3 м, h 0.0..18.4
+104 ParkSkyline/ThemeAttraction/Column  [decor] (10.4, 9.2, 57.6) 2.3×2.3 м, h 0.0..18.4
+105 ParkSkyline/ThemeAttraction/Curtain  [decor] (-5.1, 8.6, 58.0) 7.8×0.6 м, h 1.2..16.1
+106 ParkSkyline/ThemeAttraction/Curtain  [decor] (5.1, 8.6, 58.0) 7.8×0.6 м, h 1.2..16.1
+107 ParkSkyline/ThemeAttraction/Dome  [decor] (-0.0, 25.3, 62.9) 13.3×13.4 м, h 25.3..32.2
+108 ParkSkyline/ThemeAttraction/Pediment  [decor] (0.0, 20.7, 57.6) 23.0×2.3 м, h 18.4..23.0
+109 ParkSkyline/ThemeAttraction/StageHouse  [decor] (-0.0, 12.6, 62.9) 25.3×9.2 м, h 0.0..25.3
+110 Spawn_0  [spawn] (-36.0, 1.0, -23.0)
+111 Spawn_1  [spawn] (-12.0, 1.0, -23.0)
+112 Spawn_2  [spawn] (12.0, 1.0, -23.0)
+113 Spawn_3  [spawn] (36.0, 1.0, -23.0)
+114 Spawn_4  [spawn] (-36.0, 1.0, 17.0)
+115 Spawn_5  [spawn] (-12.0, 1.0, 17.0)
+116 Spawn_6  [spawn] (12.0, 1.0, 17.0)
+117 Spawn_7  [spawn] (36.0, 1.0, 17.0)
+118 Trial_0/Variant_0/AnswerGates/Answer_0_0  [velocity] (-40.5, 1.0, -20.0)
+119 Trial_0/Variant_0/AnswerGates/Answer_0_1  [velocity] (-37.5, 1.0, -20.0)
+120 Trial_0/Variant_0/AnswerGates/Answer_0_2  [velocity] (-34.5, 1.0, -20.0)
+121 Trial_0/Variant_0/AnswerGates/Answer_0_3  [velocity] (-31.5, 1.0, -20.0)
+122 Trial_0/Variant_0/AnswerGates/Answer_1_0  [velocity] (-16.5, 1.0, -20.0)
+123 Trial_0/Variant_0/AnswerGates/Answer_1_1  [velocity] (-13.5, 1.0, -20.0)
+124 Trial_0/Variant_0/AnswerGates/Answer_1_2  [velocity] (-10.5, 1.0, -20.0)
+125 Trial_0/Variant_0/AnswerGates/Answer_1_3  [velocity] (-7.5, 1.0, -20.0)
+126 Trial_0/Variant_0/AnswerGates/Answer_2_0  [velocity] (7.5, 1.0, -20.0)
+127 Trial_0/Variant_0/AnswerGates/Answer_2_1  [velocity] (10.5, 1.0, -20.0)
+128 Trial_0/Variant_0/AnswerGates/Answer_2_2  [velocity] (13.5, 1.0, -20.0)
+129 Trial_0/Variant_0/AnswerGates/Answer_2_3  [velocity] (16.5, 1.0, -20.0)
+130 Trial_0/Variant_0/AnswerGates/Answer_3_0  [velocity] (31.5, 1.0, -20.0)
+131 Trial_0/Variant_0/AnswerGates/Answer_3_1  [velocity] (34.5, 1.0, -20.0)
+132 Trial_0/Variant_0/AnswerGates/Answer_3_2  [velocity] (37.5, 1.0, -20.0)
+133 Trial_0/Variant_0/AnswerGates/Answer_3_3  [velocity] (40.5, 1.0, -20.0)
+134 Trial_0/Variant_0/AnswerGates/Answer_4_0  [velocity] (-40.5, 1.0, 20.0)
+135 Trial_0/Variant_0/AnswerGates/Answer_4_1  [velocity] (-37.5, 1.0, 20.0)
+136 Trial_0/Variant_0/AnswerGates/Answer_4_2  [velocity] (-34.5, 1.0, 20.0)
+137 Trial_0/Variant_0/AnswerGates/Answer_4_3  [velocity] (-31.5, 1.0, 20.0)
+138 Trial_0/Variant_0/AnswerGates/Answer_5_0  [velocity] (-16.5, 1.0, 20.0)
+139 Trial_0/Variant_0/AnswerGates/Answer_5_1  [velocity] (-13.5, 1.0, 20.0)
+140 Trial_0/Variant_0/AnswerGates/Answer_5_2  [velocity] (-10.5, 1.0, 20.0)
+141 Trial_0/Variant_0/AnswerGates/Answer_5_3  [velocity] (-7.5, 1.0, 20.0)
+142 Trial_0/Variant_0/AnswerGates/Answer_6_0  [velocity] (7.5, 1.0, 20.0)
+143 Trial_0/Variant_0/AnswerGates/Answer_6_1  [velocity] (10.5, 1.0, 20.0)
+144 Trial_0/Variant_0/AnswerGates/Answer_6_2  [velocity] (13.5, 1.0, 20.0)
+145 Trial_0/Variant_0/AnswerGates/Answer_6_3  [velocity] (16.5, 1.0, 20.0)
+146 Trial_0/Variant_0/AnswerGates/Answer_7_0  [velocity] (31.5, 1.0, 20.0)
+147 Trial_0/Variant_0/AnswerGates/Answer_7_1  [velocity] (34.5, 1.0, 20.0)
+148 Trial_0/Variant_0/AnswerGates/Answer_7_2  [velocity] (37.5, 1.0, 20.0)
+149 Trial_0/Variant_0/AnswerGates/Answer_7_3  [velocity] (40.5, 1.0, 20.0)
+150 Trial_0/Variant_0/Display_0/Question/QuestionCard  [decor] (-36.0, 6.6, -14.0) 10.0×0.0 м, h 4.1..9.1
+151 Trial_0/Variant_0/Display_0/Question/ShapePivot_0  [animator] (-40.5, 1.5, -16.0)
+152 Trial_0/Variant_0/Display_0/Question/ShapePivot_1  [animator] (-37.5, 1.5, -16.0)
+153 Trial_0/Variant_0/Display_0/Question/ShapePivot_2  [animator] (-34.5, 1.5, -16.0)
+154 Trial_0/Variant_0/Display_0/Question/ShapePivot_3  [animator] (-31.5, 1.5, -16.0)
+155 Trial_0/Variant_0/Display_0/Question/ShapePivot_0/Shape  [decor] (-41.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+156 Trial_0/Variant_0/Display_0/Question/ShapePivot_1/Shape  [decor] (-38.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+157 Trial_0/Variant_0/Display_0/Question/ShapePivot_2/Shape  [decor] (-35.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+158 Trial_0/Variant_0/Display_0/Question/ShapePivot_3/Shape  [decor] (-32.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+159 Trial_0/Variant_0/Display_1/Question/QuestionCard  [decor] (-12.0, 6.6, -14.0) 10.0×0.0 м, h 4.1..9.1
+160 Trial_0/Variant_0/Display_1/Question/ShapePivot_0  [animator] (-16.5, 1.5, -16.0)
+161 Trial_0/Variant_0/Display_1/Question/ShapePivot_1  [animator] (-13.5, 1.5, -16.0)
+162 Trial_0/Variant_0/Display_1/Question/ShapePivot_2  [animator] (-10.5, 1.5, -16.0)
+163 Trial_0/Variant_0/Display_1/Question/ShapePivot_3  [animator] (-7.5, 1.5, -16.0)
+164 Trial_0/Variant_0/Display_1/Question/ShapePivot_0/Shape  [decor] (-17.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+165 Trial_0/Variant_0/Display_1/Question/ShapePivot_1/Shape  [decor] (-14.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+166 Trial_0/Variant_0/Display_1/Question/ShapePivot_2/Shape  [decor] (-11.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+167 Trial_0/Variant_0/Display_1/Question/ShapePivot_3/Shape  [decor] (-8.6, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+168 Trial_0/Variant_0/Display_2/Question/QuestionCard  [decor] (12.0, 6.6, -14.0) 10.0×0.0 м, h 4.1..9.1
+169 Trial_0/Variant_0/Display_2/Question/ShapePivot_0  [animator] (7.5, 1.5, -16.0)
+170 Trial_0/Variant_0/Display_2/Question/ShapePivot_1  [animator] (10.5, 1.5, -16.0)
+171 Trial_0/Variant_0/Display_2/Question/ShapePivot_2  [animator] (13.5, 1.5, -16.0)
+172 Trial_0/Variant_0/Display_2/Question/ShapePivot_3  [animator] (16.5, 1.5, -16.0)
+173 Trial_0/Variant_0/Display_2/Question/ShapePivot_0/Shape  [decor] (6.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+174 Trial_0/Variant_0/Display_2/Question/ShapePivot_1/Shape  [decor] (9.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+175 Trial_0/Variant_0/Display_2/Question/ShapePivot_2/Shape  [decor] (12.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+176 Trial_0/Variant_0/Display_2/Question/ShapePivot_3/Shape  [decor] (15.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+177 Trial_0/Variant_0/Display_3/Question/QuestionCard  [decor] (36.0, 6.6, -14.0) 10.0×0.0 м, h 4.1..9.1
+178 Trial_0/Variant_0/Display_3/Question/ShapePivot_0  [animator] (31.5, 1.5, -16.0)
+179 Trial_0/Variant_0/Display_3/Question/ShapePivot_1  [animator] (34.5, 1.5, -16.0)
+180 Trial_0/Variant_0/Display_3/Question/ShapePivot_2  [animator] (37.5, 1.5, -16.0)
+181 Trial_0/Variant_0/Display_3/Question/ShapePivot_3  [animator] (40.5, 1.5, -16.0)
+182 Trial_0/Variant_0/Display_3/Question/ShapePivot_0/Shape  [decor] (30.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+183 Trial_0/Variant_0/Display_3/Question/ShapePivot_1/Shape  [decor] (33.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+184 Trial_0/Variant_0/Display_3/Question/ShapePivot_2/Shape  [decor] (36.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+185 Trial_0/Variant_0/Display_3/Question/ShapePivot_3/Shape  [decor] (39.4, 1.5, -16.6) 2.2×1.1 м, h 1.5..3.7
+186 Trial_0/Variant_0/Display_4/Question/QuestionCard  [decor] (-36.0, 6.6, 26.0) 10.0×0.0 м, h 4.1..9.1
+187 Trial_0/Variant_0/Display_4/Question/ShapePivot_0  [animator] (-40.5, 1.5, 24.0)
+188 Trial_0/Variant_0/Display_4/Question/ShapePivot_1  [animator] (-37.5, 1.5, 24.0)
+189 Trial_0/Variant_0/Display_4/Question/ShapePivot_2  [animator] (-34.5, 1.5, 24.0)
+190 Trial_0/Variant_0/Display_4/Question/ShapePivot_3  [animator] (-31.5, 1.5, 24.0)
+191 Trial_0/Variant_0/Display_4/Question/ShapePivot_0/Shape  [decor] (-41.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+192 Trial_0/Variant_0/Display_4/Question/ShapePivot_1/Shape  [decor] (-38.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+193 Trial_0/Variant_0/Display_4/Question/ShapePivot_2/Shape  [decor] (-35.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+194 Trial_0/Variant_0/Display_4/Question/ShapePivot_3/Shape  [decor] (-32.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+195 Trial_0/Variant_0/Display_5/Question/QuestionCard  [decor] (-12.0, 6.6, 26.0) 10.0×0.0 м, h 4.1..9.1
+196 Trial_0/Variant_0/Display_5/Question/ShapePivot_0  [animator] (-16.5, 1.5, 24.0)
+197 Trial_0/Variant_0/Display_5/Question/ShapePivot_1  [animator] (-13.5, 1.5, 24.0)
+198 Trial_0/Variant_0/Display_5/Question/ShapePivot_2  [animator] (-10.5, 1.5, 24.0)
+199 Trial_0/Variant_0/Display_5/Question/ShapePivot_3  [animator] (-7.5, 1.5, 24.0)
+200 Trial_0/Variant_0/Display_5/Question/ShapePivot_0/Shape  [decor] (-17.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+201 Trial_0/Variant_0/Display_5/Question/ShapePivot_1/Shape  [decor] (-14.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+202 Trial_0/Variant_0/Display_5/Question/ShapePivot_2/Shape  [decor] (-11.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+203 Trial_0/Variant_0/Display_5/Question/ShapePivot_3/Shape  [decor] (-8.6, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+204 Trial_0/Variant_0/Display_6/Question/QuestionCard  [decor] (12.0, 6.6, 26.0) 10.0×0.0 м, h 4.1..9.1
+205 Trial_0/Variant_0/Display_6/Question/ShapePivot_0  [animator] (7.5, 1.5, 24.0)
+206 Trial_0/Variant_0/Display_6/Question/ShapePivot_1  [animator] (10.5, 1.5, 24.0)
+207 Trial_0/Variant_0/Display_6/Question/ShapePivot_2  [animator] (13.5, 1.5, 24.0)
+208 Trial_0/Variant_0/Display_6/Question/ShapePivot_3  [animator] (16.5, 1.5, 24.0)
+209 Trial_0/Variant_0/Display_6/Question/ShapePivot_0/Shape  [decor] (6.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+210 Trial_0/Variant_0/Display_6/Question/ShapePivot_1/Shape  [decor] (9.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+211 Trial_0/Variant_0/Display_6/Question/ShapePivot_2/Shape  [decor] (12.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+212 Trial_0/Variant_0/Display_6/Question/ShapePivot_3/Shape  [decor] (15.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+213 Trial_0/Variant_0/Display_7/Question/QuestionCard  [decor] (36.0, 6.6, 26.0) 10.0×0.0 м, h 4.1..9.1
+214 Trial_0/Variant_0/Display_7/Question/ShapePivot_0  [animator] (31.5, 1.5, 24.0)
+215 Trial_0/Variant_0/Display_7/Question/ShapePivot_1  [animator] (34.5, 1.5, 24.0)
+216 Trial_0/Variant_0/Display_7/Question/ShapePivot_2  [animator] (37.5, 1.5, 24.0)
+217 Trial_0/Variant_0/Display_7/Question/ShapePivot_3  [animator] (40.5, 1.5, 24.0)
+218 Trial_0/Variant_0/Display_7/Question/ShapePivot_0/Shape  [decor] (30.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+219 Trial_0/Variant_0/Display_7/Question/ShapePivot_1/Shape  [decor] (33.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+220 Trial_0/Variant_0/Display_7/Question/ShapePivot_2/Shape  [decor] (36.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
+221 Trial_0/Variant_0/Display_7/Question/ShapePivot_3/Shape  [decor] (39.4, 1.5, 23.4) 2.2×1.1 м, h 1.5..3.7
 ```
 
 Цвета: серый — пол; оранжевый — стены (выше прыжка); жёлтый — низкие препятствия (перепрыгнуть); зелёный — декор без коллизии; ярче = выше. Синий — вода; красная штриховка — триггер с Kill/Damage; оранжевая рамка — триггер скорости/гравитации; жёлтая пунктирная — прочие триггеры; зелёные точки — стартовые спавны, голубые квадраты — респаун; золотые — спавнеры/предметы; розовые круги — Mover/Simple Animator; розовый пунктир — пустая клетка. Голубые линии и точки — сетка ботов (AI Navigation Node; точка ближе к концу линии — направление связи; белые узлы — выше пола, на крышах); золотые кольца — точки, из которых спавнер выбирает место (OnTargets).

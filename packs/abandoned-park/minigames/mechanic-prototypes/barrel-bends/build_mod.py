@@ -4,12 +4,15 @@ import math
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import *
+from expansion_common import place_player
 
-def hazard(mod, mesh, route):
+def hazard(mod, mesh, route, penalty=0):
     root = obj(route['name'] + 'Barrel')
     lift = root.add(obj('HopHeight'))
+    # penalty > 0 (Barrel Alley): касание бочкой отнимает очки у вошедшего игрока (Source)
     lift.add(obj('Contact').trigger(TriggerShape.SPHERE, radius=.7,
-        on_enter=[act_stun(.45), act_change_velocity(5, VelocityDir.CUSTOM, Op.SET, custom=route['push'])]))
+        on_enter=[act_stun(.45), act_change_velocity(5, VelocityDir.CUSTOM, Op.SET, custom=route['push'])]
+                 + ([act_change_score(penalty, Op.SUB)] if penalty else [])))
     color = YELLOW if route['kind'] == 'hop' else TEAL if route['kind'] == 'bounce' else RED
     dx, _, dz = route['push']
     wobble = lift.add(obj('Precession').mover(rotation_axis_type=MoverAxis.Y, rotation_speed=75))
@@ -47,8 +50,20 @@ GRADE = .20
 ANGLE = math.degrees(math.atan(GRADE))
 
 
-def build(destination=DEFAULT_OUTPUT):
-    mod = Mod(NAME, round_duration=70, placement=Placement.FINISH_ORDER,
+def build(destination=DEFAULT_OUTPUT, name=NAME, scoring=None, source=__file__):
+    """scoring=None — проба V3 как есть (Finish Order). Иначе словарь Barrel Alley (ревью 2026-11-22):
+    turn — за поворот, touch — штраф за касание бочкой, finish — за финиш, order — надбавки первым финишировавшим,
+    balcony — финишировавший переносится на балкон за финишем и больше не мешает на трассе."""
+    if scoring:
+        # без Set Placement: оно прибавило бы 100·(N − k) и порядок финиша задавил бы очки за трассу.
+        # Раунд кончается по таймеру; финишировавшие ждут на балконе
+        mod = Mod(name, round_duration=70, placement=Placement.MOST_POINTS, end_conditions=EndCondition.TIMER,
+            description=scoring['description'],
+            settings_overrides={'canPunch': False, 'canJump': True, 'jumpSpeed': 9., 'playerGravity': 25.,
+                                'movementSpeed': 6., 'respawnEnabled': True, 'respawnTime': 1.,
+                                'respawnInvulnerableTime': 1., 'stunImmunityLength': 2., 'useHealth': False})
+    else:
+      mod = Mod(name, round_duration=70, placement=Placement.FINISH_ORDER,
         end_conditions=EndCondition.TIMER | EndCondition.FINISH,
         description='Race uphill through the broken switchbacks. Gold barrels leap, teal barrels rebound. / Беги вверх по серпантину. Золотые бочки скачут, бирюзовые отскакивают от стен.',
         settings_overrides={'canPunch': False, 'canJump': True, 'jumpSpeed': 9., 'playerGravity': 25.,
@@ -95,7 +110,7 @@ def build(destination=DEFAULT_OUTPUT):
                              push=(-dx,.25,-dz), leg=leg)
                 if kind=='hop':
                     route['hops'] = [(duration*f,.32,.32,1.9) for f in (.12,.51,.77)]
-                prefab = hazard(mod, mesh, route)
+                prefab = hazard(mod, mesh, route, -scoring['touch'] if scoring else 0)
                 pool.append(prefab.guid)
                 routes.append(route)
             mod.add(obj(f'Chute_{leg}_{flank}', pos=pos(0,lateral)).spawner(pool,
@@ -117,13 +132,41 @@ def build(destination=DEFAULT_OUTPUT):
             painted(mats,mod,'TurnWall',(x+dx*(HALF+.2),y+1.3,z+dz*(HALF+.2)),
                     ((.4 if dx else 2*HALF+.8),2.6,(.4 if dz else 2*HALF+.8)), 'old_wood')
         if 0<i<len(legs):
+            turn = ([act_change_score(scoring['turn']),
+                     act_show_message(f"+{scoring['turn']}", 1, MsgTarget.TARGET)] if scoring else [act_change_score(1)])
             mod.add(obj(f'Progress_{i}',pos=(x,y+1,z)).trigger(size=(2*HALF,3,2*HALF),
-                    on_enter=[act_change_score(1)],one_use_per_player=True))
+                    on_enter=turn,one_use_per_player=True))
     x,z=CORNERS[-1]
     spawn(mod,(0,.4,0),4,line=True)
-    nav_line(mod,[(0,.18,0),*nav,(x,height+.18,z)],goal=True)
+    # бот останавливается примерно в 1.5 м до узла-цели и до зоны финиша (1 м) на самом узле не доходил. В Barrel Alley
+    # цель на 2.5 м за линией, ещё на площадке (полуширина 5.5); проба собирается как раньше
+    gx, gz = (x + directions[-1][0]*2.5, z + directions[-1][1]*2.5) if scoring else (x, z)
+    nav_line(mod,[(0,.18,0),*nav,(gx,height+.18,gz)],goal=True)
+    if scoring:
+        # балкон за финишем: пол вплотную к задней стене площадки, стены выше прыжка (2.6 > 1.62 м) — назад не спрыгнуть
+        bz = z + HALF + .4 + 5
+        painted(mats, mod, 'Balcony', (x, height-.3, bz), (2*HALF, .6, 10), 'cracked_concrete', ground=True)
+        for sx in (-1, 1):
+            painted(mats, mod, 'BalconyWall', (x+sx*(HALF+.2), height+1.3, bz), (.4, 2.6, 10), 'old_wood')
+        painted(mats, mod, 'BalconyWall', (x, height+1.3, bz+5.2), (2*HALF+.8, 2.6, .4), 'old_wood')
+        balcony = mod.add(obj('BalconyPoint', pos=(x, height+.6, bz)))
+        # надбавки за порядок: стопка зон перед финишем, включена первая. Следующая включается через 1 с: зона,
+        # включённая поверх стоящего в ней игрока, дала бы ему On Enter ещё раз, а за секунду он уже на балконе
+        slots, nxt = [], None
+        for k, bonus in reversed(list(enumerate(scoring['order']))):
+            slot = mod.add(obj(f'OrderBonus_{k+1}', pos=(x, height+1, z-1.5), active=(k == 0)))
+            slot.trigger(size=(2*HALF, 3, 1), disable_after=True, on_enter=[
+                act_change_score(bonus), act_show_message(f'#{k+1}: +{bonus}', 1.5, MsgTarget.TARGET),
+                *([act_wait(1.0), act_set_active(ActiveState.ENABLED, [nxt.transform_guid])] if nxt else [])])
+            nxt = slot
+        finish_actions = [act_change_score(scoring['finish']),
+                          act_show_message(f"Финиш! +{scoring['finish']} / Finish! +{scoring['finish']}", 2, MsgTarget.TARGET),
+                          act_spawn_effect(Effect.CONFETTI), *place_player(balcony)]
+        mod.add(obj('Director').logic(trig_round_start(act_show_message(scoring['rules'], 4.0))))
+    else:
+        finish_actions = [act_set_placement()]
     finish_trigger=mod.add(obj('Finish',pos=(x,height+1,z)).trigger(size=(2*HALF,3,1),
-                              on_enter=[act_set_placement()],one_use_per_player=True))
+                              on_enter=finish_actions,one_use_per_player=True))
     for side in (-1,1):
         painted(mats, mod, 'FinishPillar', (x+side*HALF,height+3,z), (.5,6,.5), 'paint_red')
     signs.board(mod,'FinishSign','finish.png',(x,height+5.5,z),(8,3))
@@ -131,7 +174,9 @@ def build(destination=DEFAULT_OUTPUT):
     cube(mod,'FallSafetyBed',(15,-3,60),(95,1,155),RUST,solid=True)
     scenery(mod,60,83,60)
     distant_wheel(mod,(x+16,height+2,z+17),2)
-    return complete(mod,__file__,destination,dict(kind='barrel_probe',legs=legs,half_width=HALF,
+    extra = dict(scoring={k: v for k, v in scoring.items() if k not in ('description', 'rules')}) if scoring else {}
+    return complete(mod,source,destination,dict(kind='barrel_alley' if scoring else 'barrel_probe', **extra,
+        legs=legs,half_width=HALF,
         grade=GRADE,rise=height,hazards=routes,finish=finish_trigger.transform_guid,
         route_metres=sum(math.dist(a,b) for a,b in zip(CORNERS,CORNERS[1:])),
         jump_height=9**2/(2*25)))

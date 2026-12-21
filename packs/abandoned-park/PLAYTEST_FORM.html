@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rusted Park — плейтест 26 ноября</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #ffffff; --ink: #24221f; --muted: #6d675e; --line: #e2ddd3;
+    --accent: #b5532c; --ok: #2f7d4f; --bad: #b8332b; --skip: #8a857c;
+    --p1: #b5532c; --p2: #a07a1c; --p3: #6d675e; --chip: #efeae1; --focus: #2b6cb0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1a18; --card: #252320; --ink: #ece7de; --muted: #a39c90; --line: #3a3732;
+      --accent: #e07a4f; --ok: #5cb87f; --bad: #e0625a; --skip: #8f897f;
+      --p1: #e07a4f; --p2: #d0a840; --p3: #a39c90; --chip: #2f2c28; --focus: #7aa7e0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header.top { position: sticky; top: 0; z-index: 5; background: var(--bg);
+               border-bottom: 1px solid var(--line); padding: 10px 20px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; max-width: 1040px; margin: 0 auto; }
+  .bar h1 { font-size: 17px; margin: 0 12px 0 0; }
+  .progress { flex: 1 1 200px; min-width: 160px; }
+  .progress .track { height: 8px; background: var(--chip); border-radius: 4px; overflow: hidden; }
+  .progress .fill { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+  .progress small { color: var(--muted); }
+  .saved { color: var(--muted); font-size: 13px; min-width: 120px; }
+  button, .btn { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+                 border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 16px 20px 80px; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 14px; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  details.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
+  details.panel summary { cursor: pointer; font-weight: 600; }
+  .panel ol, .panel ul { margin: 8px 0; padding-left: 22px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 14px; }
+  label.f { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--muted); }
+  input[type=text], input[type=number], textarea, select {
+    font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+    border-radius: 6px; padding: 5px 8px; width: 100%; }
+  textarea { min-height: 54px; resize: vertical; }
+  article.game { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; }
+  article.game > header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; }
+  article.game > header h2 { font-size: 16px; margin: 0; flex: 1; }
+  .num { color: var(--muted); font-variant-numeric: tabular-nums; width: 22px; }
+  .prio { font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 10px; border: 1px solid currentColor; }
+  .prio.p1 { color: var(--p1); } .prio.p2 { color: var(--p2); } .prio.p3 { color: var(--p3); }
+  .status { font-size: 12px; color: var(--muted); min-width: 90px; text-align: right; }
+  .status.done { color: var(--ok); font-weight: 600; }
+  .status.problem { color: var(--bad); font-weight: 600; }
+  .body { padding: 0 14px 14px; border-top: 1px solid var(--line); }
+  article.game.collapsed .body { display: none; }
+  .meta { color: var(--muted); font-size: 13px; margin: 10px 0; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 16px 0 6px; }
+  .check { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .check:last-child { border-bottom: 0; }
+  .check .txt { align-self: center; }
+  .tri { display: flex; gap: 4px; }
+  .tri button { min-width: 38px; padding: 3px 8px; }
+  .tri button[aria-pressed="true"].ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .tri button[aria-pressed="true"].bad { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .tri button[aria-pressed="true"].skip { background: var(--skip); color: #fff; border-color: var(--skip); }
+  .check input.note { grid-column: 1 / -1; display: none; }
+  .check.bad input.note, .check.has-note input.note { display: block; }
+  .seg { display: flex; gap: 4px; flex-wrap: wrap; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  @media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
+  .hint { color: var(--muted); font-size: 12px; }
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg);
+           padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  input[type=file] { display: none; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <h1>Rusted Park · плейтест 26.11</h1>
+    <div class="progress"><div class="track"><div class="fill" id="pfill"></div></div><small id="ptext"></small></div>
+    <span class="saved" id="saved">не сохранено</span>
+    <button class="primary" id="saveAll" title="Скачать JSON и CSV">Сохранить результаты</button>
+    <button id="importBtn" title="Загрузить ранее сохранённый JSON">Загрузить JSON</button>
+    <input type="file" id="importFile" accept=".json,application/json">
+  </div>
+</header>
+<main>
+  <details class="panel" open>
+    <summary>Как проводить (развернуть или свернуть)</summary>
+    <ol>
+      <li>Перед матчем — <b>Mod Validator</b> в Mod Editor, число ошибок и предупреждений записать в поле Validator.</li>
+      <li>Полный матч до экрана результатов, затем сразу <b>второй без перезапуска</b> — многое ломается на повторе.</li>
+      <li>По пунктам проверки: ✓ работает, ✗ не работает (появится поле для пояснения), — не проверял.</li>
+      <li>Если что-то сломалось — сразу скопировать <code>%USERPROFILE%\AppData\LocalLow\Rebuilt Games\Pummel Party\Player.log</code>, пока игра не перезапущена (потом он станет <code>Player-prev.log</code> и затрётся), имя копии — в поле «Лог».</li>
+      <li>Ощущения важнее «работает»: кто выиграл и почему, сколько ждал выбывший, хотелось ли ещё.</li>
+      <li>Решение по игре: «ок», «править», «переделать».</li>
+    </ol>
+    <p class="hint">Всё введённое сразу сохраняется в этом браузере (обновление страницы ничего не теряет). В конце нажать «Сохранить результаты»: скачаются JSON (полные данные; его же можно загрузить обратно) и CSV в колонках <code>PLAYTEST_RESULTS.csv</code>. Положить их в <code>packs/abandoned-park/playtest-results/</code>.</p>
+  </details>
+
+  <details class="panel" open>
+    <summary>Сессия</summary>
+    <div class="grid" style="margin-top:8px">
+      <label class="f">Дата<input type="text" data-s="date"></label>
+      <label class="f">Кто играл (люди)<input type="text" data-s="people" placeholder="например: я + 2 друга"></label>
+      <label class="f">Сеть<select data-s="net"><option value="">—</option><option>один компьютер</option><option>хост + клиенты</option><option>я клиент</option></select></label>
+      <label class="f">Версия игры / заметки о среде<input type="text" data-s="env"></label>
+    </div>
+    <label class="f" style="margin-top:10px">Общие впечатления за вечер<textarea data-s="notes"></textarea></label>
+  </details>
+
+  <div class="filters" role="group" aria-label="Фильтр">
+    <button data-filter="all" aria-pressed="true">Все</button>
+    <button data-filter="1">Приоритет 1</button>
+    <button data-filter="2">Приоритет 2</button>
+    <button data-filter="3">Приоритет 3</button>
+    <button data-filter="todo">Не закончены</button>
+    <button data-filter="problem">С проблемами</button>
+    <span style="flex:1"></span>
+    <button id="expandAll">Развернуть все</button>
+    <button id="collapseAll">Свернуть все</button>
+  </div>
+
+  <div id="games"></div>
+
+  <details class="panel">
+    <summary>Сбросить данные</summary>
+    <p class="hint">Удаляет всё введённое из этого браузера. Сначала сохраните результаты.</p>
+    <button id="resetAll">Очистить форму</button>
+  </details>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const KEY = "rusted-park-playtest-2026-11-26";
+
+const GAMES = [
+  { id: "death-carousel", name: "Death Carousel", prio: 1, project: "Death Carousel", build: "2026-11-25 этап 1",
+    changed: "Два раунда: своя копия карусели на каждый раунд, смена по Round End. Самое рискованное изменение.",
+    key: "Второй раунд с целой каруселью, без фаз первого раунда",
+    checks: [
+      "Первый раунд закончился раньше 34 с — во втором раунде целая карусель, все 8 секторов края на месте",
+      "Первые секунды второго раунда: НЕТ «Метла!», «Невесомость!» и красных секторов из первого раунда",
+      "Во втором раунде гравитация обычная, на старте нет метёл и тока на колонне, сообщение «Раунд 2: новая карусель!»",
+      "Выбывшие в первом раунде играют снова, у каждого 2 жизни",
+      "Фазы второго раунда по своему расписанию: метла ≈6 с, край ≈14 с, вторая метла ≈22 с, невесомость ≈34 с",
+      "Итоговые места — по сумме двух раундов",
+    ],
+    ask: "Сколько длился каждый раунд? Не затянулась ли игра?" },
+  { id: "ticket-rush", name: "Ticket Rush", prio: 1, project: "Ticket Rush", build: "2026-11-25 этап 1",
+    changed: "Золотой билет +3 на 30-й секунде; 8 точек билетов в проходах; 2 HP и +1 убийце.",
+    key: "Золотой билет на 30-й секунде, один на раунд",
+    checks: [
+      "30-я секунда: крупный золотой билет над крышей карусели, искры, сообщение",
+      "На крышу карусели попадаешь с батута 7; золотой билет: +3, конфетти, сообщение всем",
+      "Второй золотой не появляется; обычный билет крыши карусели после 30 с больше не появляется",
+      "Два удара убивают; убийце +1, у жертвы −¼ билетов, оранжевый билет на месте смерти",
+      "40-я секунда: большой красный билет у пруда, +3",
+      "Боты доходят до билетов, в том числе через батут на крышу",
+    ],
+    ask: "Сколько игроков побежало к золотому? Кто его взял — лидер или отстающий? Драка у батута? Пропал ли уже лежавший на крыше карусели билет?" },
+  { id: "barrel-alley", name: "Barrel Alley", prio: 1, project: "Barrel Alley", build: "2026-11-26 новая (V3 + счёт)",
+    changed: "Новая версия на трассе Barrel Bends V3 со счётом: поворот +20, бочка −1, финиш +100, первым +5…+1.",
+    key: "Счёт и балкон после финиша",
+    checks: [
+      "На старте сообщение с правилами счёта",
+      "Каждый поворот: «+20», один раз",
+      "Касание бочки: −1, оглушение, отброс вниз; счёт может уйти в минус",
+      "Финиш: «Финиш! +100», конфетти, перенос на балкон",
+      "Первому финишировавшему ещё «#1: +5», второму «#2: +4»",
+      "С балкона не спрыгнуть на трассу; падение с трассы — респаун на старте",
+      "Раунд кончается на 70-й секунде, места по очкам",
+      "Боты бегут вверх и иногда добегают",
+    ],
+    ask: "Время первого финиша? Обогнал ли по очкам аккуратный медленный игрок быстрого неаккуратного? Скучно ли ждать на балконе?" },
+  { id: "last-sale", name: "Last Sale", prio: 1, project: "Last Sale", build: "2026-11-26 котёл",
+    changed: "Boiler Jackpot влит: дорогой товар 3 → 5 → 8, случайная авария, удар без урона.",
+    key: "Дорогой товар дорожает, авария сжигает невзятое",
+    checks: [
+      "На табличке дорогого прилавка «3 THEN 5 THEN 8»",
+      "После открытия: жёлтые шары (3) → через 2 с оранжевые (5) → ещё через 2 с красные (8)",
+      "Взял: +N себе, перенос в зону ожидания; товар того же места больше не появляется",
+      "Авария: взрывы, сообщение всем, товар пропадает, табличка ACCIDENT на задней стене",
+      "Удар отталкивает без урона; можно вытолкнуть соперника у входа до фиксации выбора",
+      "Все 5 волн укладываются в 60 с",
+    ],
+    extra: { label: "В скольких волнах из 5 была авария", type: "number" },
+    ask: "Ждали ли красного? Кто выиграл — бравшие сразу или ждавшие? Была ли давка у входа?" },
+  { id: "sugar-rush", name: "Sugar Rush", prio: 1, project: "Sugar Rush", build: "2026-11-25 этап 1",
+    changed: "Голубая вата липкая: +2 в секунду, бег ×0.6.",
+    key: "Голубая вата +2/с, бег ×0.6",
+    checks: [
+      "40-я секунда: голубая вата у края, сообщение про +2 и медленный бег",
+      "С голубой: счёт растёт по 2 в секунду, бег заметно медленнее, чем с розовой",
+      "Голубую выбили — скорость вернулась к обычной",
+      "Розовая без изменений: +1 в секунду, бег чуть медленнее",
+      "Метлы в манеже (15-я и 45-я секунда) выбивают вату",
+    ],
+    ask: "Сколько секунд держится голубая? Кто её берёт — лидер или отстающий?" },
+  { id: "bumper-cars", name: "Bumper Cars", prio: 1, project: "Bumper Cars", build: "2026-11-26 (перезарядка 1.4 с + текстура)",
+    changed: "Перезарядка 0.8 → 1.4 с; исправлена текстура касс. В игре ни разу не подтверждена.",
+    key: "Первое подтверждение в игре",
+    checks: [
+      "Выстрел отталкивает на 3–4 м, урона нет",
+      "Пауза между выстрелами ≈1.4 с",
+      "Падение в кислоту — выбывание; последний побеждает",
+      "8-я и 26-я секунда: машинки без водителя ездят и толкают",
+      "С 16-й секунды края пола осыпаются",
+      "40-я секунда: будка под током отталкивает",
+      "Кассы и будка с текстурой, а не плоским цветом",
+      "Боты стреляют примерно с 8 м",
+    ],
+    ask: "Выстрел стал решением или по-прежнему очередь? Кто выбыл первым и сколько ждал?" },
+  { id: "searchlights", name: "Searchlights", prio: 2, project: "Searchlights", build: "2026-10-26 + свет 2026-11-20",
+    changed: "В игре ни разу не подтверждена.",
+    key: "Первое подтверждение в игре",
+    checks: [
+      "Луч убивает на свету",
+      "За укрытием безопасно",
+      "Укрытие с игроком краснеет и проваливается через 3 с, потом поднимается",
+      "Раунд кончается, когда остался один",
+      "Боты прячутся за кассой",
+    ],
+    ask: "Понятно ли без объяснений, где тень? Не слишком ли быстро гниют укрытия?" },
+  { id: "mascot-throne", name: "Mascot Throne", prio: 2, project: "Mascot Throne", build: "v3 + 2026-10-27",
+    changed: "Арена v3 в игре не открывалась.",
+    key: "Арена v3, сжатие кольца, красная корона",
+    checks: [
+      "Первая корона на сцене в центре, до неё всем одинаково",
+      "Корона перелетает: башня, тир, остров; маяк и предупреждение перед переездом",
+      "Кольцо сжимается за стоянку и вмещает 1–2 игроков",
+      "Очки идут, только пока стоишь в кольце",
+      "Финал: вторая, красная корона на другом троне",
+      "После респауна короткий рывок ×1.5",
+    ],
+    ask: "Дрались ли в кольце? Какой трон самый интересный, какой бесполезный?" },
+  { id: "mascot-carts", name: "Mascot Carts", prio: 2, project: "Rusted Park Probe - Mascot Carts V3", build: "проба V3 2026-11-21",
+    changed: "Проба механики для будущей игры Mascot Carts. Главный вопрос — работают ли попадание и рывок.",
+    key: "Верный выстрел — BOOST только своей фигурке",
+    checks: [
+      "Номер своей дорожки в заголовке, своя фигурка едет",
+      "Верный выстрел: PICK / FAKE / BOOST и рывок только своей фигурки",
+      "Неверный выстрел: BRAKE и замедление",
+      "Выстрел мимо мишеней не меняет вопрос",
+      "Финиш около 38-й секунды, итоговые места",
+    ],
+    ask: "Понятно ли, какой маскот поддельный? Заметен ли рывок?" },
+  { id: "tilt-house", name: "Tilt House", prio: 2, project: "Tilt House", build: "2026-10-27",
+    changed: "Жизни вместо выбывания, случайные крены (правки 27.10, не проверены).",
+    key: "Две жизни, случайные крены",
+    checks: [
+      "Перед креном стена краснеет и скрипит, потом дом наклоняется",
+      "После выравнивания игрока не уносит",
+      "Падение — минус жизнь и возврат; вторая — выбывание",
+      "Крены разные в двух матчах",
+    ],
+    ask: "Успеваешь ли среагировать на предупреждение?" },
+  { id: "coaster-run", name: "Coaster Run", prio: 2, project: "Coaster Run", build: "2026-10-27",
+    changed: "Срезка через петлю, 6 рубежей (не проверены). Новые секции будут на этапе 2.",
+    key: "Срезка, рубежи, порядок финиша",
+    checks: [
+      "Срезка через петлю работает",
+      "Рубежи дают очки; после падения возвращаешься к рубежу",
+      "Места по порядку финиша",
+    ],
+    ask: "Где на трассе скучно — какие прямые пустые?" },
+  { id: "cannonball", name: "Human Cannonball", prio: 3, project: "Human Cannonball", build: "2026-10-27 + свет 2026-11-20",
+    changed: "Прошла плейтест; после — правки 27.10 и новый свет.",
+    key: "Баланс не сломан, боты в пушке",
+    checks: [
+      "Новый свет не мешает целиться, плоты и флажки видны с пирса",
+      "Боты заходят в западную пушку и вылетают",
+      "Очки за попадание: ближний плот 1/3/5, дальний 2/4/6",
+    ],
+    ask: "" },
+  { id: "mascot-range", name: "Mascot Range", prio: 3, project: "Mascot Range", build: "2026-10-27 + свет 2026-11-20",
+    changed: "Прошла плейтест; после — правки 27.10 и новый свет.",
+    key: "Всплывающие мишени, без двойных очков",
+    checks: [
+      "Всплывающие мишени открываются, прячутся и возвращаются",
+      "Одно попадание — одно начисление",
+      "Золотой маскот с 40-й секунды",
+    ],
+    ask: "" },
+  { id: "broken-clock", name: "Broken Clock", prio: 3, project: "Broken Clock (прототип)", build: "2026-11-12 + стиль 2026-11-22",
+    changed: "Необязательно. На этапе 2 игра переходит на общий пол и 3 раунда — оцениваем только саму идею.",
+    key: "Интересно ли угадывать интервал",
+    checks: ["Таблички с интервалом понятны", "Интересно ли угадывать интервал вслепую"],
+    ask: "Что оставить при переделке?" },
+  { id: "false-alarm", name: "False Alarm", prio: 3, project: "False Alarm (прототип)", build: "2026-11-12 + стиль 2026-11-22",
+    changed: "Необязательно. На этапе 2 игра переходит на общий пол и 3 раунда.",
+    key: "Читаются ли GO/STOP",
+    checks: ["Команды GO/STOP читаются быстро", "Отвлекающее слово не кажется нечестным"],
+    ask: "Что оставить при переделке?" },
+  { id: "lost-found-show", name: "Lost & Found Show (доноры)", prio: 3, project: "Lost & Found, Shadow Theatre, Crossed Wires", build: "не собрана (этап 2)",
+    changed: "Необязательно. Три игры сольются в одну — выбираем лучший тип задания.",
+    key: "Какой тип задания понятнее",
+    checks: ["Lost & Found: задание понятно сразу", "Shadow Theatre: задание понятно сразу", "Crossed Wires: задание понятно сразу"],
+    extra: { label: "Лучший тип задания", type: "select", options: ["", "Lost & Found", "Shadow Theatre", "Crossed Wires", "все равны"] },
+    ask: "" },
+  { id: "service-tunnels", name: "Service Tunnels (доноры)", prio: 3, project: "Emergency Exit, Trap Operators", build: "не собрана (этап 2)",
+    changed: "Необязательно. Две игры сольются в лабиринт с прессами.",
+    key: "Лабиринт сверху и ловушки",
+    checks: ["Лабиринт читается сверху", "Управлять ловушкой интересно и без очков"],
+    ask: "" },
+];
+
+const DECISIONS = ["ок", "править", "переделать"];
+const WANT = ["хотелось ещё", "нормально", "не хотелось"];
+
+let state = load();
+function blank() { return { session: { date: new Date().toISOString().slice(0, 10) }, games: {}, collapsed: {} }; }
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.games) return s; } catch (e) {}
+  return blank();
+}
+function g(id) { return state.games[id] || (state.games[id] = { checks: {}, notes: {} }); }
+
+let saveTimer = null;
+function persist() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    document.getElementById("saved").textContent = "сохранено в браузере " + new Date().toLocaleTimeString().slice(0, 5);
+  } catch (e) {
+    document.getElementById("saved").textContent = "не удалось сохранить в браузере — скачайте JSON";
+  }
+}
+function changed() { clearTimeout(saveTimer); saveTimer = setTimeout(persist, 250); refreshStatus(); }
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function gameStatus(game) {
+  const d = g(game.id); const vals = game.checks.map((_, i) => d.checks[i]);
+  const bad = vals.filter(v => v === "bad").length, marked = vals.filter(Boolean).length;
+  if (d.decision) return { cls: bad ? "problem" : "done", text: (bad ? "✗" + bad + " · " : "") + d.decision, done: true, bad };
+  if (bad) return { cls: "problem", text: "✗ " + bad + " проблем", done: false, bad };
+  if (marked) return { cls: "", text: marked + " / " + vals.length, done: false, bad };
+  return { cls: "", text: "не начата", done: false, bad };
+}
+
+function render() {
+  const root = document.getElementById("games"); root.innerHTML = "";
+  GAMES.forEach((game, n) => {
+    const d = g(game.id);
+    const el = document.createElement("article");
+    el.className = "game" + (state.collapsed[game.id] ? " collapsed" : "");
+    el.dataset.id = game.id; el.dataset.prio = game.prio;
+    const extra = game.extra ? (game.extra.type === "select"
+      ? `<label class="f">${esc(game.extra.label)}<select data-k="extra">${game.extra.options.map(o => `<option ${d.extra === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`
+      : `<label class="f">${esc(game.extra.label)}<input type="number" min="0" max="5" data-k="extra" value="${esc(d.extra || "")}"></label>`) : "";
+    el.innerHTML = `
+      <header aria-expanded="${!state.collapsed[game.id]}">
+        <span class="num">${n + 1}</span>
+        <h2>${esc(game.name)}</h2>
+        <span class="prio p${game.prio}">приоритет ${game.prio}</span>
+        <span class="status" data-status></span>
+      </header>
+      <div class="body">
+        <p class="meta"><b>Проект:</b> ${esc(game.project)} · <b>Сборка:</b> ${esc(game.build)}<br>${esc(game.changed)}</p>
+        <h3>Проверить</h3>
+        <div class="checks">${game.checks.map((c, i) => `
+          <div class="check ${d.checks[i] === "bad" ? "bad" : ""} ${d.notes[i] ? "has-note" : ""}" data-i="${i}">
+            <span class="txt">${esc(c)}</span>
+            <span class="tri" role="group" aria-label="Результат">
+              <button class="ok" data-v="ok" aria-pressed="${d.checks[i] === "ok"}" title="работает">✓</button>
+              <button class="bad" data-v="bad" aria-pressed="${d.checks[i] === "bad"}" title="не работает">✗</button>
+              <button class="skip" data-v="skip" aria-pressed="${d.checks[i] === "skip"}" title="не проверял">—</button>
+            </span>
+            <input class="note" type="text" placeholder="что не так / как воспроизвести" value="${esc(d.notes[i] || "")}">
+          </div>`).join("")}
+        </div>
+        <h3>Матчи</h3>
+        <div class="grid">
+          <label class="f">Mod Validator (ошибки / предупреждения)<input type="text" data-k="validator" placeholder="0 / 0" value="${esc(d.validator || "")}"></label>
+          <label class="f">Людей<input type="number" min="0" max="8" data-k="humans" value="${esc(d.humans || "")}"></label>
+          <label class="f">Ботов<input type="number" min="0" max="8" data-k="bots" value="${esc(d.bots || "")}"></label>
+          <label class="f" style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" data-k="match1" ${d.match1 ? "checked" : ""}> Полный матч сыгран</label>
+          <label class="f" style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" data-k="match2" ${d.match2 ? "checked" : ""}> Повторный матч без перезапуска</label>
+          ${extra}
+        </div>
+        <h3>Ощущения</h3>
+        <div class="row2">
+          <label class="f">Кто выиграл и почему (ловкость, расчёт, удача, боты)<textarea data-k="winner">${esc(d.winner || "")}</textarea></label>
+          <label class="f">Сколько ждал выбывший / было ли скучно<textarea data-k="wait">${esc(d.wait || "")}</textarea></label>
+        </div>
+        ${game.ask ? `<label class="f" style="margin-top:10px">${esc(game.ask)}<textarea data-k="ask">${esc(d.ask || "")}</textarea></label>` : ""}
+        <div style="margin-top:10px" class="f">Хотелось сыграть ещё
+          <div class="seg" data-seg="want">${WANT.map(w => `<button aria-pressed="${d.want === w}" data-v="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+        </div>
+        <h3>Проблемы и решение</h3>
+        <div class="row2">
+          <label class="f">Шаги воспроизведения проблем<textarea data-k="issues">${esc(d.issues || "")}</textarea></label>
+          <label class="f">Лог / скриншот (имя файла)<input type="text" data-k="log" value="${esc(d.log || "")}"></label>
+        </div>
+        <label class="f" style="margin-top:10px">Заметки<textarea data-k="notes2">${esc(d.notes2 || "")}</textarea></label>
+        <div style="margin-top:10px" class="f">Решение
+          <div class="seg" data-seg="decision">${DECISIONS.map(w => `<button aria-pressed="${d.decision === w}" data-v="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+        </div>
+      </div>`;
+    root.appendChild(el);
+  });
+  document.querySelectorAll("[data-s]").forEach(i => { i.value = state.session[i.dataset.s] || ""; });
+  refreshStatus(); applyFilter();
+}
+
+function refreshStatus() {
+  let done = 0, bad = 0;
+  document.querySelectorAll("article.game").forEach(el => {
+    const game = GAMES.find(x => x.id === el.dataset.id); const s = gameStatus(game);
+    const st = el.querySelector("[data-status]"); st.textContent = s.text; st.className = "status " + s.cls;
+    el.dataset.done = s.done; el.dataset.bad = s.bad > 0;
+    if (s.done) done++; if (s.bad) bad++;
+  });
+  document.getElementById("pfill").style.width = (100 * done / GAMES.length) + "%";
+  document.getElementById("ptext").textContent = `с решением: ${done} из ${GAMES.length}` + (bad ? ` · с проблемами: ${bad}` : "");
+}
+
+let filter = "all";
+function applyFilter() {
+  document.querySelectorAll("article.game").forEach(el => {
+    const show = filter === "all" || el.dataset.prio === filter ||
+      (filter === "todo" && el.dataset.done !== "true") || (filter === "problem" && el.dataset.bad === "true");
+    el.style.display = show ? "" : "none";
+  });
+  document.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", b.dataset.filter === filter));
+}
+
+document.addEventListener("click", e => {
+  const t = e.target;
+  const art = t.closest("article.game");
+  if (t.closest("article.game > header")) {
+    state.collapsed[art.dataset.id] = !state.collapsed[art.dataset.id];
+    art.classList.toggle("collapsed"); t.closest("header").setAttribute("aria-expanded", !state.collapsed[art.dataset.id]);
+    changed(); return;
+  }
+  if (t.matches(".tri button")) {
+    const row = t.closest(".check"), i = row.dataset.i, d = g(art.dataset.id);
+    d.checks[i] = d.checks[i] === t.dataset.v ? undefined : t.dataset.v;
+    row.querySelectorAll(".tri button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === d.checks[i]));
+    row.classList.toggle("bad", d.checks[i] === "bad");
+    if (d.checks[i] === "bad") row.querySelector(".note").focus();
+    changed(); return;
+  }
+  if (t.matches(".seg button")) {
+    const seg = t.closest(".seg").dataset.seg, d = g(art.dataset.id);
+    d[seg] = d[seg] === t.dataset.v ? undefined : t.dataset.v;
+    t.closest(".seg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === d[seg]));
+    changed(); return;
+  }
+  if (t.matches("[data-filter]")) { filter = t.dataset.filter; applyFilter(); return; }
+});
+
+document.addEventListener("input", e => {
+  const t = e.target; const art = t.closest("article.game");
+  if (t.dataset.s) { state.session[t.dataset.s] = t.value; changed(); return; }
+  if (!art) return;
+  const d = g(art.dataset.id);
+  if (t.classList.contains("note")) { const row = t.closest(".check"); d.notes[row.dataset.i] = t.value; row.classList.toggle("has-note", !!t.value); }
+  else if (t.dataset.k) d[t.dataset.k] = t.type === "checkbox" ? t.checked : t.value;
+  changed();
+});
+document.addEventListener("change", e => { if (e.target.matches("select,input[type=checkbox]")) e.target.dispatchEvent(new Event("input", { bubbles: true })); });
+
+document.getElementById("expandAll").onclick = () => { GAMES.forEach(x => state.collapsed[x.id] = false); render(); changed(); };
+document.getElementById("collapseAll").onclick = () => { GAMES.forEach(x => state.collapsed[x.id] = true); render(); changed(); };
+
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2500); }
+
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+function csvCell(v) { v = v == null ? "" : String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+
+function toCSV() {
+  const head = ["Order", "Game", "Priority", "Project tonight", "Build", "Key check", "Validator", "First match", "Repeat match",
+    "4 players", "6 players", "8 players", "Host/client", "Bots", "Score/rank", "Issue steps", "Log/screenshot", "Decision",
+    "Checks ok", "Checks failed", "Failed details", "Wait", "Want again", "Answer", "Extra", "Notes"];
+  const rows = [head];
+  GAMES.forEach((game, n) => {
+    const d = g(game.id);
+    const total = (+d.humans || 0) + (+d.bots || 0);
+    const ok = game.checks.filter((_, i) => d.checks[i] === "ok").length;
+    const failed = game.checks.map((c, i) => d.checks[i] === "bad" ? c + (d.notes[i] ? " — " + d.notes[i] : "") : null).filter(Boolean);
+    const players = total ? `${d.humans || 0} чел. + ${d.bots || 0} бот.` : "";
+    rows.push([n + 1, game.name, game.prio, game.project, game.build, game.key, d.validator || "",
+      d.match1 ? "да" : "", d.match2 ? "да" : "",
+      total && total <= 4 ? players : "", total >= 5 && total <= 6 ? players : "", total >= 7 ? players : "",
+      state.session.net || "", d.bots || "", d.winner || "", d.issues || "", d.log || "", d.decision || "",
+      ok, failed.length, failed.join(" | "), d.wait || "", d.want || "", d.ask || "", d.extra || "", d.notes2 || ""]);
+  });
+  return "﻿" + rows.map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
+}
+
+function toJSON() {
+  const out = { form: KEY, saved: new Date().toISOString(), session: state.session, games: GAMES.map((game, n) => {
+    const d = g(game.id);
+    return { order: n + 1, id: game.id, name: game.name, priority: game.prio, project: game.project, build: game.build,
+      checks: game.checks.map((c, i) => ({ check: c, result: d.checks[i] || null, note: d.notes[i] || "" })),
+      validator: d.validator || "", humans: d.humans || "", bots: d.bots || "", match1: !!d.match1, match2: !!d.match2,
+      winner: d.winner || "", wait: d.wait || "", question: game.ask, answer: d.ask || "", want: d.want || "",
+      extra: game.extra ? { label: game.extra.label, value: d.extra || "" } : null,
+      issues: d.issues || "", log: d.log || "", notes: d.notes2 || "", decision: d.decision || "" };
+  }), raw: state };
+  return JSON.stringify(out, null, 2);
+}
+
+document.getElementById("saveAll").onclick = () => {
+  persist();
+  const stamp = (state.session.date || new Date().toISOString().slice(0, 10)) + "_" + new Date().toTimeString().slice(0, 5).replace(":", "");
+  download(`playtest_${stamp}.json`, toJSON(), "application/json");
+  setTimeout(() => download(`playtest_${stamp}.csv`, toCSV(), "text/csv"), 400);
+  toast("Скачаны JSON и CSV — положите их в packs/abandoned-park/playtest-results/");
+};
+
+document.getElementById("importBtn").onclick = () => document.getElementById("importFile").click();
+document.getElementById("importFile").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => {
+    const j = JSON.parse(t); const s = j.raw || j;
+    if (!s.games) throw new Error("нет данных игр");
+    state = Object.assign(blank(), s); render(); persist(); toast("Загружено: " + f.name);
+  }).catch(err => toast("Не удалось загрузить: " + err.message));
+  e.target.value = "";
+};
+
+document.getElementById("resetAll").onclick = () => {
+  if (!confirm("Удалить всё введённое из этого браузера? Сначала сохраните результаты.")) return;
+  state = blank(); try { localStorage.removeItem(KEY); } catch (e) {} render(); document.getElementById("saved").textContent = "очищено";
+};
+
+window.addEventListener("beforeunload", persist);
+render();
+try {
+  document.getElementById("saved").textContent = localStorage.getItem(KEY) ? "данные восстановлены" : "сохраняется в браузере";
+} catch (e) {
+  document.getElementById("saved").textContent = "браузер не даёт сохранять — время от времени жмите «Сохранить результаты»";
+}
+</script>
+</body>
+</html>

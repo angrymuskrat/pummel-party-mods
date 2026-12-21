@@ -15,41 +15,11 @@ sys.path.insert(0,str(ROOT/'packs/abandoned-park/minigames'))
 from pmgen import *
 from reserve_common import cube
 from expansion_common import build_quiz, STATIONS
+from park_style import Materials  # shared with the stage-1 appearance of the 17 games
 sys.path.insert(0,str(ROOT/'.claude/skills/pummel-party-level-design/scripts'))
 import plan_view
 
 REFERENCE_NAMES=('Rusted Park Art - Mascots','Rusted Park Art - Balloons','Rusted Park Text Check')
-
-
-class Materials:
-    def __init__(self,mod):
-        self.mod=mod; self.catalog=json.loads((HERE/'materials.json').read_text()); self.textures={}; self.materials={}
-        self.surface_cube=None
-
-    def get(self,name,tiling=(1,1)):
-        key=(name,tiling)
-        if key not in self.materials:
-            spec=self.catalog[name]
-            if name not in self.textures:
-                self.textures[name]=self.mod.add_file_asset('texture',str(HERE/spec['albedo']))
-            suffix='_'.join(f'{v:g}' for v in tiling)
-            self.materials[key]=self.mod.add_material(name+'_'+suffix,self.textures[name],
-                smoothness=spec['smoothness'],metallic=spec['metallic'],tiling=tiling).guid
-        return self.materials[key]
-
-    def apply(self,ob,name):
-        scale=sorted(ob.scale,reverse=True)
-        tile=self.catalog[name]['tile_metres']
-        mat=self.get(name,(round(max(1,scale[0]/tile),2),round(max(1,scale[1]/tile),2)))
-        for comp in ob.components:
-            if comp.type_name!='ModProp': continue
-            if comp.prop('prop').raw==enc_ref(PROP_CUBE):
-                if self.surface_cube is None:
-                    self.surface_cube=self.mod.add_file_asset('prop',str(HERE/'surface_cube.obj'))
-                comp.set('prop',enc_ref(self.surface_cube.guid))
-            for prop in comp.props:
-                if prop.name=='customMaterials': prop.raw=enc_ref_array([mat])
-                elif prop.name=='tintColor': prop.raw=enc_color((1,1,1,1))
 
 
 def walk(objects):

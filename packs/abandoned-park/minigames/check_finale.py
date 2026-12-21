@@ -41,7 +41,7 @@ def format_check(folder,slug):
     settings=json.loads((folder/'Data/ModSettings.json').read_text('utf-8'))
     ps=settings['SimpleModPlayerSettings']; mg=settings['SimpleMinigameSettings']
     assert not ps['canJump'] and not ps['respawnEnabled']
-    assert ps['canPunch']==(slug=='broken-clock')
+    assert ps['canPunch']==(slug in ('broken-clock','last-sale'))   # Last Sale: удар в очереди (2026-11-26)
     spawns=[o.component('ModPlayerSpawn') for o in scene.objects() if o.component('ModPlayerSpawn')]
     assert len(spawns)==8 and all(s.prop('SharedSpawn').raw==b'\0' for s in spawns)
     assert all(struct.unpack('<i',s.prop('AllowedPlayers').raw)[0]==255 for s in spawns)
@@ -102,12 +102,22 @@ def check(slug,folder):
             assert all(changes_score(actions(o))==[1] for o in stage.find('Score').children)
     elif slug=='last-sale':
         for n,offers in enumerate(report['offers']):
-            assert sorted(offers)==[[2,5],[3,3],[8,1]]
+            assert sorted(offers)==[[2,'grow'],[3,3],[8,1]]
             stage=scene.find(f'Stage_{n}'); aa=logic_actions(stage)
             assert targets(aa[1])==[stage.find('CommitEntries').transform_guid] and aa[1]['m_newState']==1
             assert targets(aa[2])==[stage.find('Prizes').transform_guid] and aa[2]['m_newState']==0
+            assert stage.find('Accident') and stage.find('AccidentTimer')
+            prizes=[]
             for p in stage.find('Prizes').children:
-                a=actions(p); assert changes_score(a) in ([1],[3],[5])
+                if p.name.startswith('Boiler_'):
+                    # котёл (2026-11-26): в каждом из двух слотов призы за 3, 5 и 8, взятый выключает свой слот
+                    assert len(p.children)==2
+                    for slot in p.children:
+                        assert [changes_score(actions(q)) for q in slot.children]==[[3],[5],[8]]
+                        prizes += slot.children
+                else: prizes.append(p)
+            for p in prizes:
+                a=actions(p); assert changes_score(a) in ([1],[3],[5],[8])
                 assert any(x['m_type']==G.Action.MATCH_TRANSFORM for x in a)
                 assert p.component('ModTrigger').prop('OneUsePerPlayer').raw==b'\1'
                 if changes_score(a)!=[1]: assert p.component('ModTrigger').prop('DisableAfterTriggered').raw==b'\1'
@@ -158,4 +168,5 @@ def check(slug,folder):
 
 if __name__=='__main__':
     folder=Path(sys.argv[1]) if len(sys.argv)>1 else Path.home()/'AppData/LocalLow/Rebuilt Games/Pummel Party/WorkshopMods'
-    for slug,name in NAMES.items(): print(name,'PASS',check(slug,folder/name))
+    for slug,name in NAMES.items():
+        if (HERE/slug).is_dir(): print(name,'PASS',check(slug,folder/name))   # archive/ пропускаем (2026-11-22)

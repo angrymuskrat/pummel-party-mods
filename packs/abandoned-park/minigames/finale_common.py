@@ -218,7 +218,19 @@ def run_exit(mod,cards,data):
     return {'duration':58.9,'layouts':layouts,'safe_route_metres':52}
 
 
+SALE_CHOICE,SALE_COLLECT=4.5,6.5       # 5 волн × (0.25 + 4.5 + 6.5 + 0.5) + 0.5 = 59.25 с из 60
+SALE_PRICES=((3,0.,YELLOW),(5,2.,(1.,.55,.1,1)),(8,4.,RED))   # котёл: цена, с какой секунды сбора, цвет приза
+SALE_ACCIDENT=(2.5,9.)    # авария через 2.5–9 с после открытия: позже 6.5 с — сбор уже закрыт, аварии нет (~38%)
+SALE_PUSH,SALE_LIFT=7.,4.5   # удар без урона отталкивает, как в Death Carousel: давка у входа и у прилавка
+
+
 def run_sale(mod,cards,data):
+    # удар включён (ревью 2026-11-22): толкаться в очереди у входа и у прилавка. Урона и стана нет
+    mod.settings_overrides.update(canPunch=True,punchDamage=0,punchStunsTarget=False,
+        weaponHitTrigger={'m_type':80,'m_actions':[],'m_hitType':1})
+    mod.player_triggers['weaponHitTrigger']=[
+        act_change_velocity(SALE_PUSH,VelocityDir.TOWARDS_RECEIVER,Op.ADD,flags=Targets.RECEIVER),
+        act_change_velocity(SALE_LIFT,VelocityDir.UP,Op.ADD,flags=Targets.RECEIVER)]
     shared_world(mod,48,42,-10)
     lobby=marker(mod,'LobbyReset',0,-10); wait=marker(mod,'PrizeWait',0,-18)
     cube(mod,'WaitingPartition',(0,2,-15),(48,4,.4),RUST)
@@ -232,20 +244,52 @@ def run_sale(mod,cards,data):
     for n,offers in enumerate(data['offers']):
         reset=shared_reset(mod,n,lobby,47,41)
         stage=mod.add(obj(f'Stage_{n}',active=False)); entries=stage.add(obj('CommitEntries')); prizes=stage.add(obj('Prizes',active=False))
+        accident=None
         for j,(x,(stock,value)) in enumerate(zip(shops,offers)):
             queue=marker(mod,f'Queue_{n}_{j}',x,1)
             cards.board(stage,'Offer',f'offer_{n}_{j}.png',(x,4,-1.6),(12,6))
             cards.board(stage,'LockedRules','locked.png',(x,4,16),(12,6))
             touch(entries,f'Commit_{j}',(x,1,-4),(3,3,2),place_player(queue))
+            if value=='grow':
+                # котёл: каждый из двух товаров — свой контейнер Slot_k. Его Enable по очереди показывает приз за 3, 5
+                # и 8. Взявший любой выключает весь контейнер, поэтому опоздавшая цепочка включает детей под
+                # выключенным родителем, и товар не появляется снова. Авария выключает все контейнеры прилавка
+                boiler=prizes.add(obj(f'Boiler_{j}'))
+                for k in range(stock):
+                    dx=(k-(stock-1)/2)*3
+                    slot=boiler.add(obj(f'Slot_{k}',active=False))
+                    chain,prev,shown=[],None,0.
+                    for price,at,tint in SALE_PRICES:
+                        prize=touch(slot,f'Prize_{j}_{k}_{price}',(x+dx,1,8),(2.2,3,2.2),
+                            [act_change_score(price),act_show_message(f'+{price}',1,MsgTarget.TARGET),switch(slot,False)]
+                            +place_player(wait,0),consume=True,active=False)
+                        size=.8+.15*SALE_PRICES.index((price,at,tint))
+                        prize.add(obj('PrizeVisual',scale=(size,size*1.25,size)).prop(PROP_SPHERE,tint=tint,collision=Collision.NONE))
+                        chain += [act_wait(at-shown)]+([switch(prev,False)] if prev else [])+[switch(prize)]
+                        prev,shown=prize,at
+                    slot.logic(trig_enable(*chain))
+                accident=stage.add(obj('Accident',active=False))
+                cards.board(accident,'Burned','burned.png',(x,4,15.9),(12,6))
+                fire=[accident.add(obj(f'Fire_{k}',pos=(x+dx,1.5,8))) for k,dx in enumerate((-3,0,3))]
+                accident.logic(trig_enable(switch(boiler,False),
+                    *[act_spawn_effect(Effect.EXPLOSION,Targets.ADVANCED,[f.transform_guid]) for f in fire],
+                    act_show_message('АВАРИЯ! Дорогой товар сгорел / ACCIDENT! The expensive stock burned',2)))
+                slots=[s for s in boiler.children]
+                continue
             for k in range(stock if stock<8 else 1):
                 dx=(k-(stock-1)/2)*3 if stock<8 else 0
                 prize=touch(prizes,f'Prize_{j}_{k}',(x+dx,1,8),(2.2,3,2.2),[act_change_score(value)]+place_player(wait,0),consume=stock<8)
                 prize.add(obj('PrizeVisual',scale=(.8,1,.8)).prop(PROP_SPHERE,tint=YELLOW,collision=Collision.NONE))
-        stage.logic(trig_enable(act_wait(5),switch(entries,False),switch(prizes),act_show_message('PRIZES OPEN / ПРИЗЫ ОТКРЫТЫ',1.5),
-                               act_wait(5.5),switch(prizes,False)))
-        director += [switch(reset),act_wait(.25),switch(reset,False),switch(stage),act_wait(11),switch(stage,False)]
+        # авария — отдельная цепочка на своём объекте: её Wait не задерживает закрытие сбора
+        timer=stage.add(obj('AccidentTimer',active=False))
+        timer.logic(trig_enable(act_wait(*SALE_ACCIDENT),switch(accident)))
+        stage.logic(trig_enable(act_wait(SALE_CHOICE),switch(entries,False),switch(prizes),*[switch(s) for s in slots],
+                               switch(timer),act_show_message('PRIZES OPEN / ПРИЗЫ ОТКРЫТЫ',1.5),
+                               act_wait(SALE_COLLECT),switch(prizes,False)))
+        director += [switch(reset),act_wait(.25),switch(reset,False),switch(stage),act_wait(SALE_CHOICE+SALE_COLLECT+.5),switch(stage,False)]
     mod.add(obj('Director').logic(trig_round_start(*director)))
-    return {'duration':56.75,'offers':data['offers'],'prizes_per_player_per_wave':1}
+    return {'duration':.5+len(data['offers'])*(.25+SALE_CHOICE+SALE_COLLECT+.5),'offers':data['offers'],
+            'prizes_per_player_per_wave':1,'boiler_prices':[p for p,_,_ in SALE_PRICES],'accident_window':list(SALE_ACCIDENT)}
 
 
 def run_closing(mod,cards,data):
@@ -355,6 +399,7 @@ BUILDERS={'broken-clock':run_clock,'emergency-exit':run_exit,'last-sale':run_sal
 
 def finish(mod,slug,here,workshop,report):
     out=Path(here).resolve().parent
+    park_style.dress(mod,slug)
     mod.add(obj('Playtest checklist').note('First prototype: test host/client boundaries, 4/6/8 players, readability, bots and repeated play.'))
     path=Path(mod.write(workshop))
     # These verified controller fields have no pmgen convenience wrapper.

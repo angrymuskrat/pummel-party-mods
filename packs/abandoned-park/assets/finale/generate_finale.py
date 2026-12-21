@@ -56,9 +56,13 @@ def generate(slug):
     elif slug=='last-sale':
         offers=[]
         for i in range(5):
-            row=[(2,5),(3,3),(8,1)]; random.Random(190+i).shuffle(row); offers.append(row)
-            for j,(stock,value) in enumerate(row): sign(folder,f'offer_{i}_{j}',[f'SHOP {j+1}',f'{stock} PRIZES   {value} POINTS','ENTER TO COMMIT'])
+            # дорогой прилавок — котёл из Boiler Jackpot (ревью 2026-11-22): цена растёт 3 → 5 → 8, авария может сжечь товар
+            row=[(2,'grow'),(3,3),(8,1)]; random.Random(190+i).shuffle(row); offers.append(row)
+            for j,(stock,value) in enumerate(row):
+                sign(folder,f'offer_{i}_{j}',[f'SHOP {j+1}',f'{stock} PRIZES   3 THEN 5 THEN 8','WAIT FOR MORE  IT MAY BURN']
+                     if value=='grow' else [f'SHOP {j+1}',f'{stock} PRIZES   {value} POINTS','ENTER TO COMMIT'])
         sign(folder,'locked',['CHOICE LOCKED','PRIZES OPEN AT THE SIGNAL','ONE PRIZE PER WAVE'])
+        sign(folder,'burned',['ACCIDENT','THE STOCK BURNED','TAKE IT EARLIER NEXT TIME'])
         data={'offers':offers,'choice_seconds':5,'collect_seconds':5.5}
     elif slug=='closing-time':
         for v,rides in enumerate(SCHEDULES):

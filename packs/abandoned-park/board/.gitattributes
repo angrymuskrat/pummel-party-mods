@@ -1,0 +1,2 @@
+# Снимок проекта редактора: байты как есть, иначе core.autocrlf сломает SHA-256 из manifest.json
+project/** -text

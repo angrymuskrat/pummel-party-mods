@@ -32,6 +32,7 @@ ROUND, ROUNDS, STAGE_TIME = 60.0, 1, 20.0
 DECK_FRONT, DECK_BACK, DECK_HALF = 0.0, -12.0, 15.0   # пирс: верх y 0, передний край над кислотой
 WATER_Y, RAFT_TOP = -1.0, -0.6
 PIVOT_Z = -2.5        # ось поворотного круга пушки
+TENT_WALL_R, TENT_WALL_PANELS = 9.0, 16   # стены шатров заднего плана: радиус под краем крыши ×масштаб
 MUZZLE = (0.0, 3.2, 2.7)   # куда ставит игрока Match Transform: чуть впереди дула, в локальных осях оси качания
 PAD = 3.2             # зона входа 3.2 × 3.2: бот останавливается в 1.5 м от узла-цели и должен уже стоять внутри
 # выстрел — вектор скорости в локальных осях зоны входа (Change Player Velocity: Set, Space Local, Receiver; Custom
@@ -63,6 +64,11 @@ STAGES = [{"near": (0.0, 0.0), "far": (0.0, 0.0), "size": 1.0},
 NEAR_ANGLE = 15.4     # ближние мишени — на дуге боковых пушек под этим углом от их оси
 PUNCH_PUSH, PUNCH_LIFT = 6.0, 3.0
 RESPAWN = 2.0
+# дефицит яблочка (бэклог 2026-10-27): игра была параллельной — соперник не нужен. Теперь яблочко берёт первый, и на
+# BULLSEYE_LOCK секунд зона и краска яблочка пропадают (Disable After Triggered; таймер плота включает их обратно) —
+# следующие получают только внешние квадраты, и за плот появляется гонка. Периоды качания не трогал: с плотами 3.3 с
+# любое ускорение ×0.75…0.85 даёт биения 30–150 с, дольше этапа, и фаза «ствол — плот» застывает (windows.py)
+BULLSEYE_LOCK = 5.0
 
 
 def flight(shot, steer=0.0, dt=1 / 60):
@@ -227,10 +233,11 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
                  .prop(PROP_CUBE, collision=Collision.NONE, shadow=Shadow.OFF, tint=(0.95, 0.95, 0.9, 1)))
         flag.add(obj("Cloth", pos=(0.33, 1.95, 0), scale=(0.6, 0.4, 0.03))
                  .prop(PROP_CUBE, collision=Collision.NONE, shadow=Shadow.OFF, tint=tints[2]))
+        paints = []
         for k, (h, tint) in enumerate(zip(halves, tints)):
             inset = 0.15 if k == 0 else 0.0
-            root.add(obj(f"Paint_{k}", pos=(0, 0.01 + 0.015 * k, 0), scale=(2 * (h - inset), 0.02, 2 * (h - inset)))
-                     .prop(PROP_CUBE, collision=Collision.NONE, shadow=Shadow.OFF, tint=tint))
+            paints.append(root.add(obj(f"Paint_{k}", pos=(0, 0.01 + 0.015 * k, 0), scale=(2 * (h - inset), 0.02, 2 * (h - inset)))
+                                   .prop(PROP_CUBE, collision=Collision.NONE, shadow=Shadow.OFF, tint=tint)))
         slab_h = SLAB[1] - SLAB[0]
         for k, (h, add) in enumerate(zip(halves, spec["add"])):
             acts = [act_change_score(add, Op.ADD, Targets.SOURCE)]
@@ -239,9 +246,14 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
             if k == 2:
                 total = sum(spec["add"])
                 acts += [act_spawn_effect(Effect.CONFETTI, Targets.SOURCE), act_play_sound(finish_wav.guid, 1.0, Targets.RECEIVER),
-                         act_show_message(f"В яблочко! +{total} / Bullseye! +{total}", 1.5, MsgTarget.TARGET, Targets.SOURCE)]
-            root.add(obj(f"Score_{k}").trigger(TriggerShape.BOX, size=(2 * h, slab_h, 2 * h),
-                                               center=(0, SLAB[0] + slab_h / 2, 0), on_enter=acts))
+                         act_show_message(f"В яблочко! +{total} / Bullseye! +{total}", 1.5, MsgTarget.TARGET, Targets.SOURCE),
+                         act_set_active(ActiveState.DISABLED, [paints[2].transform_guid])]   # краска пропала — яблочко занято
+            zone = root.add(obj(f"Score_{k}").trigger(TriggerShape.BOX, size=(2 * h, slab_h, 2 * h),
+                                                      center=(0, SLAB[0] + slab_h / 2, 0), on_enter=acts, disable_after=(k == 2)))
+            if k == 2:
+                # таймер плота возвращает зону и краску яблочка (включение включённого безвредно); у выключенного набора
+                # этапа таймер не идёт, с включением набора — идёт
+                root.logic(trig_timer(BULLSEYE_LOCK, act_set_active(ActiveState.ENABLED, [zone.transform_guid, paints[2].transform_guid])))
         root.add(obj("Catch").trigger(TriggerShape.BOX, size=(2 * h0 + 0.4, 0.4, 2 * h0 + 0.4), center=(0, 0.1, 0),
                                       on_enter=[act_match_transform(ret[side].transform_guid, values=1 | 2 | 4 | 16,
                                                                     flags=Targets.SOURCE)]))
@@ -308,6 +320,14 @@ def build(name: str, workshop: str = WORKSHOP) -> str:
               .mover(MoverDir.CUSTOM, (0, 0, 0), 0.0, MoverAxis.Z, (0, 0, 1), 10.0))
     for k, (x, z, s) in enumerate(((-22, 45, 1.3), (21, 46, 1.1))):
         deco(backdrop, f"Tent_{k}", (x, 6.0 * s, z), roof_obj.guid, scale=(s, s * 1.4, s), mat=paint_mat)
+        # без стен крыша карусели висела в воздухе: кольцо полотнищ под её краем (радиус модели ~10 м, низ на y 0).
+        # Низ стен на −1.3, ниже кислоты (−1.0): передний край шатра выходит за берег
+        r, n = TENT_WALL_R * s, TENT_WALL_PANELS
+        w = 2 * r * math.tan(math.pi / n) + 0.2
+        for j in range(n):
+            ang = 2 * math.pi * j / n
+            deco(backdrop, f"TentWall_{k}_{j}", (x + r * math.cos(ang), 3.0 * s - 0.65, z + r * math.sin(ang)), PROP_CUBE,
+                 rot=(0, -math.degrees(ang), 0), scale=(0.15, 6.0 * s + 1.3, w), mat=rust_mat)
     for sx in (-1, 1):
         coaster = backdrop.add(obj(f"RuinedCoaster_{'W' if sx < 0 else 'E'}", pos=(sx * 30, -1.2, 0)))
         for i in range(7):

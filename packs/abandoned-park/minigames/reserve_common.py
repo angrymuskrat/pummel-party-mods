@@ -10,6 +10,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'tools'))
 from pmgen import *
+sys.path.insert(0, str(ROOT / 'packs/abandoned-park/assets/art-direction'))
+import park_style
 
 WORKSHOP = r'%USERPROFILE%\AppData\LocalLow\Rebuilt Games\Pummel Party\WorkshopMods'
 RUST = (.55, .24, .12, 1)
@@ -79,6 +81,7 @@ def target(parent, name, pos, points=1, delay=3, color=YELLOW, radius=.65):
 
 
 def finish(mod, here, name, workshop,output_dir=None):
+    park_style.dress(mod, Path(here).resolve().parent.name)
     mod.add(obj('Prototype notes').note('Reserve prototype. Validate locally, then playtest with 4/6/8 players and 1-2 bots.'))
     path = mod.write(workshop)
     sys.path.insert(0, str(ROOT / '.claude/skills/pummel-party-level-design/scripts'))
@@ -101,29 +104,11 @@ def finish(mod, here, name, workshop,output_dir=None):
 
 
 def scenery(mod, half_x=16, half_z=16, center_z=0):
-    """Existing generated park models; backdrop has no collision with gameplay."""
-    models = ROOT / 'packs/abandoned-park/assets/models'
-    assets = {n: mod.add_file_asset('prop', str(models / (n+'.obj'))).guid
-              for n in ('hill', 'dead_tree')}
-    back = mod.add(obj('Backdrop'))
-    for side in (-1,1):
-        for i in range(7):
-            x = -half_x + 2*half_x*i/6
-            z = -half_z + 2*half_z*i/6
-            for px,pz in ((x,side*half_z),(side*half_x,z)):
-                back.add(obj(f'Hill_{side}_{i}_{px}',pos=(px,-2,center_z+pz),scale=(.25,1,.25))
-                         .prop(assets['hill'],tint=(.24,.3,.15,1),collision=Collision.NONE))
-        for i in range(5):
-            z=center_z-half_z+2*half_z*i/4
-            back.add(obj(f'Tree_{side}_{i}',pos=(side*(half_x-2),0,z),rot=(0,i*31,5))
-                     .prop(assets['dead_tree'],tint=RUST,collision=Collision.NONE))
-    # A tall striped signal tower and its slowly rotating cross are visible above the hills.
-    tower=mod.add(obj('SignalTower',pos=(-half_x+2,0,center_z+half_z-2)))
-    cube(tower,'Mast',(0,5,0),(1,10,1),RUST,solid=False)
-    rotor=tower.add(obj('WindSign',pos=(0,10,0)).mover(rotation_axis_type=MoverAxis.Z,rotation_speed=24))
-    cube(rotor,'SignA',(0,0,0),(5,.4,.3),YELLOW,solid=False)
-    cube(rotor,'SignB',(0,0,0),(.4,5,.3),RED,solid=False)
-    return assets
+    """Low berm and dead trees around the play area; no collision with gameplay.
+
+    The park silhouettes, theme attraction, lighting and surface materials are added
+    by park_style.dress() in the finish step (STYLE_REVIEW.md, stage 1)."""
+    return park_style.skyline(mod, half_x, half_z, center_z, seed=mod.name)
 
 
 def cli(build, name):
